@@ -80,6 +80,8 @@
             <button class="scene-blender" data-station="blender" aria-label="Usar o liquidificador">
               <span class="blender-topper"></span><span class="scene-blender-jar"><i class="scene-blender-liquid"></i><i class="scene-blade">✣</i></span><span class="scene-blender-base"><i></i><i></i><i></i></span>
             </button>
+            <button class="scene-juicer" data-station="juicer" aria-label="Usar espremedor de frutas elétrico"><span class="juicer-top"><i></i></span><span class="juicer-body"><i class="juicer-cone"></i><b></b></span><span class="juicer-base"></span></button>
+            <button class="scene-pitcher" data-station="pitcher" aria-label="Usar jarra de mistura"><span class="pitcher-scene-glass"><i></i><b>✣</b></span><span class="pitcher-scene-handle"></span></button>
             <button class="scene-mixer" data-station="mixer" aria-label="Usar batedeira"><span class="mixer-head"><i></i></span><i class="mixer-bowl"></i></button>
           </div>
           <button class="scene-cutting-board" data-station="counter" aria-label="Usar a tábua de corte"><span>🔪</span><i>🥕</i></button>
@@ -135,6 +137,7 @@
             <b>❄ FREEZER</b>
             <button class="food-item" data-food="Frango congelado"><span>🍗</span><small>Frango</small><em class="food-action">PEGAR</em></button>
             <button class="food-item" data-food="Carne congelada"><span>🥩</span><small>Carne</small><em class="food-action">PEGAR</em></button>
+            <button class="food-item" data-food="Gelo"><span>🧊</span><small>Gelo</small><em class="food-action">PEGAR</em></button>
           </div>
           <div class="fridge-top-light"></div>
           <div class="fridge-shelf shelf-one">
@@ -149,6 +152,7 @@
             <button class="food-item" data-food="Laranja"><span>🍊</span><small>Laranja</small><em class="food-action">PEGAR</em></button>
             <button class="food-item" data-food="Morango"><span>🍓</span><small>Morango</small><em class="food-action">PEGAR</em></button>
             <button class="food-item" data-food="Uvas"><span>🍇</span><small>Uvas</small><em class="food-action">PEGAR</em></button>
+            <button class="food-item" data-food="Água com gás"><span class="sparkling-water-icon" aria-label="Água com gás" role="img"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M15 17h18l-2.2 23H17.2L15 17Z" fill="#bdeaf4" stroke="#397f91" stroke-width="2.2" stroke-linejoin="round"/><path d="M17 22h14" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M21 13c-2-2 2-3 0-5M28 13c-2-2 2-3 0-5" fill="none" stroke="#397f91" stroke-width="2" stroke-linecap="round"/><circle cx="23" cy="29" r="2" fill="#fff"/><circle cx="28" cy="34" r="1.5" fill="#fff"/></svg></span><small>Água com gás</small><em class="food-action">PEGAR</em></button>
           </div>
           <div class="fridge-drawer">
             <button class="food-item" data-food="Cenoura"><span>🥕</span><small>Cenoura</small><em class="food-action">PEGAR</em></button>
@@ -179,6 +183,31 @@
   </dialog>
 
 
+
+  <dialog id="juicerDialog" class="blender-dialog juicer-dialog">
+    <button class="dialog-close" id="closeJuicer" aria-label="Fechar espremedor">✕</button>
+    <div class="fridge-title"><span>🍊</span><div><small>ESTAÇÃO DE PREPARO</small><h2>Espremedor de frutas elétrico</h2><p>Escolha uma fruta da bancada e coloque-a no espremedor. Este aparelho aceita somente frutas.</p></div></div>
+    <div class="juicer-work-area">
+      <div class="juicer-machine" id="juicerMachine" aria-label="Espremedor elétrico">
+        <div class="juicer-lid"></div><div class="juicer-press"><i class="juicer-cone-large"></i></div>
+        <div class="juicer-cup"><i id="juicerJuice"></i></div><div class="juicer-motor"><span>◉</span></div>
+      </div>
+      <div class="juicer-side"><b>Frutas na bancada</b><div class="blender-tray" id="juicerTray"></div><p id="juicerStatus">Escolha uma fruta para começar.</p><button class="primary-button compact" id="juiceButton" disabled>🍊 ESPREMER FRUTA</button></div>
+    </div>
+    <div class="juicer-serve" id="juicerServe" hidden><span id="juicerServeLabel">Suco pronto!</span><button class="soft-button" id="serveJuice">🥤 Fruta espremida no copo</button></div>
+    <div class="juicer-controls"><button class="soft-button" id="clearJuicer">Esvaziar espremedor</button></div>
+  </dialog>
+
+  <dialog id="pitcherDialog" class="blender-dialog pitcher-dialog">
+    <button class="dialog-close" id="closePitcher" aria-label="Fechar jarra">✕</button>
+    <div class="fridge-title"><span class="pitcher-title-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M15 12h30l-3 43H20z" fill="#dff5ef" stroke="#668f87" stroke-width="3"/><path d="M45 20h7c8 0 8 22 0 22h-6" fill="none" stroke="#668f87" stroke-width="4"/><path d="M18 35h25l-2 17H20z" fill="#f5a13e" opacity=".85"/><path d="M23 7h15" stroke="#668f87" stroke-width="4" stroke-linecap="round"/></svg></span><div><small>ESTAÇÃO DE PREPARO</small><h2>Jarra de mistura</h2><p>Adicione uma fruta espremida e água com gás. Depois, misture com a colher para preparar um refrigerante saudável.</p></div></div>
+    <div class="pitcher-work-area">
+      <div class="pitcher-machine" id="pitcherMachine"><div class="pitcher-lid"></div><div class="pitcher-vessel"><i id="pitcherLiquid"></i><b id="pitcherSpoon">🥄</b></div><div class="pitcher-base"></div></div>
+      <div class="pitcher-side"><b>Ingredientes na bancada</b><div class="blender-tray" id="pitcherTray"></div><p id="pitcherStatus">Escolha uma fruta espremida e água com gás.</p><div class="pitcher-selected" id="pitcherSelected">Ingredientes: nenhum</div><button class="primary-button compact" id="stirPitcher" disabled>🥄 MISTURAR</button></div>
+    </div>
+    <div class="pitcher-serve" id="pitcherServe" hidden><b id="pitcherServeLabel">Bebida pronta!</b><button class="soft-button" id="servePitcher">🥤 Colocar bebida na bancada</button></div>
+    <div class="pitcher-controls"><button class="soft-button" id="clearPitcher">Esvaziar jarra</button></div>
+  </dialog>
 
   <dialog id="mixerDialog" class="blender-dialog mixer-dialog">
     <button class="dialog-close" id="closeMixer" aria-label="Fechar batedeira">✕</button>
