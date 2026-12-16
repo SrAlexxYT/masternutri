@@ -2578,3 +2578,77 @@ html.mobile-portrait .app {
   flex-shrink: 0;
   z-index: 10;
 }
+
+/* MASTER NUTRI — ajuste de viewport real para navegadores móveis.
+   Usa a altura visível reportada pelo VisualViewport, sem depender apenas de vh/dvh. */
+@media (orientation: landscape) and (pointer: coarse) {
+  html, body {
+    min-height: 0 !important;
+    height: var(--mn-visual-height, 100dvh) !important;
+  }
+
+  body {
+    min-height: var(--mn-visual-height, 100dvh) !important;
+  }
+
+  .app {
+    height: var(--mn-visual-height, 100dvh) !important;
+    min-height: 0 !important;
+    max-height: var(--mn-visual-height, 100dvh) !important;
+  }
+
+  /* Modais respeitam a área visível entre as barras do navegador. */
+  dialog[open] {
+    top: max(8px, env(safe-area-inset-top)) !important;
+    bottom: auto !important;
+    max-height: calc(
+      var(--mn-visual-height, 100dvh)
+      - env(safe-area-inset-top)
+      - env(safe-area-inset-bottom)
+      - 16px
+    ) !important;
+    margin-top: auto !important;
+    margin-bottom: auto !important;
+  }
+
+  .fridge-dialog[open] {
+    max-height: calc(
+      var(--mn-visual-height, 100dvh)
+      - env(safe-area-inset-top)
+      - env(safe-area-inset-bottom)
+      - 16px
+    ) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+
+  .fridge-open-scene {
+    min-height: 0 !important;
+    max-height: calc(var(--mn-visual-height, 100dvh) - 165px) !important;
+    padding: clamp(4px, 1.1dvh, 10px) !important;
+    gap: clamp(5px, 1vw, 12px) !important;
+  }
+
+  .fridge-cabinet {
+    height: min(48dvh, calc(var(--mn-visual-height, 100dvh) - 255px), 300px) !important;
+    min-height: 0 !important;
+  }
+}
+
+@media (orientation: landscape) and (pointer: coarse) and (max-height: 500px) {
+  .fridge-dialog[open] {
+    padding: 8px !important;
+  }
+
+  .fridge-title {
+    margin-bottom: 5px !important;
+  }
+
+  .fridge-open-scene {
+    max-height: calc(var(--mn-visual-height, 100dvh) - 135px) !important;
+  }
+
+  .fridge-cabinet {
+    height: min(43dvh, calc(var(--mn-visual-height, 100dvh) - 220px), 250px) !important;
+  }
+}
