@@ -2059,18 +2059,35 @@ html, body { overflow:hidden !important; }
 }
 
 /* Só exige horizontal em telas pequenas na vertical */
-@media screen and (max-width: 800px) and (orientation: portrait) {
+/* AVISO DE ROTAÇÃO APENAS EM CELULARES */
+.rotate-warning {
+  display: none !important;
+}
+
+@media screen
+  and (max-width: 950px)
+  and (orientation: portrait)
+  and (hover: none)
+  and (pointer: coarse) {
+
   body {
     padding: 0;
     overflow: hidden;
   }
 
   .app {
-    display: none;
+    display: none !important;
   }
 
   .rotate-warning {
-    display: flex;
+    display: flex !important;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
   }
 }
 
