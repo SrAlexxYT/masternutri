@@ -2448,3 +2448,70 @@ html.mobile-portrait .app {
   font-size: 19px;
 }
 .completion-content .primary-button { margin-top: 8px; }
+
+.recipe-content {
+  text-align: left;
+  line-height: 1.6;
+}
+
+.recipe-content h3 {
+  margin: 18px 0 8px;
+  color: #e58a32;
+}
+
+.recipe-content ul {
+  padding-left: 22px;
+}
+
+.recipe-steps {
+  padding-left: 25px;
+}
+
+.recipe-steps li {
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  background: rgba(255, 166, 72, 0.10);
+}
+
+.recipe-steps li strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.recipe-steps li p {
+  margin: 4px 0 7px;
+}
+
+.recipe-steps li span {
+  display: block;
+  font-size: 0.85em;
+  color: #b77936;
+  font-weight: 600;
+}
+
+.recipe-steps .recipe-final-step {
+  background: rgba(65, 180, 110, 0.13);
+}
+
+.recipe-tip {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 196, 80, 0.15);
+}
+#infoDialog #infoText {
+  max-height: 55vh;
+  overflow-y: auto;
+  padding-right: 12px;
+  box-sizing: border-box;
+}
+
+#infoDialog #infoText::-webkit-scrollbar {
+  width: 7px;
+}
+
+#infoDialog #infoText::-webkit-scrollbar-thumb {
+  background: #aaa;
+  border-radius: 10px;
+}
