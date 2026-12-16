@@ -2162,3 +2162,24 @@ html.mobile-portrait .rotate-warning {
 html.mobile-portrait .app {
   display: none !important;
 }
+
+/* NENHUM DIÁLOGO PODE APARECER NO MODO RETRATO */
+html.mobile-portrait dialog,
+html.mobile-portrait .fridge-dialog {
+  display: none !important;
+}
+
+/* O aviso ocupa toda a tela */
+html.mobile-portrait .rotate-warning {
+  display: flex !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  z-index: 999999 !important;
+}
+
+/* Esconde o jogo */
+html.mobile-portrait .app {
+  display: none !important;
+}
