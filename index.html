@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ff8a26">
+  <title>Master Nutri</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" id="homeButton"><span>🍳</span> MASTER NUTRI</a>
+      <div class="top-actions">
+        <div class="score-pill">⭐ <b id="score">0</b> pontos</div>
+        <button class="sound-toggle" id="soundToggle" aria-label="Ativar ou desativar som">♪</button>
+      </div>
+    </header>
+
+    <section class="screen active" id="homeScreen">
+      <div class="home-decor decor-a">🥕</div>
+      <div class="home-content">
+        <div class="home-copy">
+          <div class="ribbon">A COZINHA MAIS DIVERTIDA!</div>
+          <h1>MASTER<br><span>NUTRI</span></h1>
+          <p>Vamos cozinhar novas possibilidades?</p>
+          <button class="primary-button" id="enterKitchen">ENTRAR NA COZINHA <span>➜</span></button>
+          <div class="home-links">
+            <button class="soft-button" data-info="recipes">📖 Livro de receitas</button>
+            <button class="soft-button" data-info="nutrition">🥦 Cantinho da nutrição</button>
+          </div>
+        </div>
+        <div class="home-mascot">
+          <div class="bubble">Oi, sou a nutri Amanda Cunha,<br>vamos começar? 💛</div>
+          <img class="chef-portrait" src="assets/chef.png" alt="Chef negra de cabelos escuros e óculos dourados">
+          
+        </div>
+      </div>
+    </section>
+
+    <section class="screen kitchen-screen" id="kitchenScreen">
+      <div class="kitchen-heading">
+        <div>
+          <div class="eyebrow">MODO COZINHA LIVRE</div>
+          <h2>Minha cozinha <span>👩‍🍳</span></h2>
+          <p>Clique em qualquer estação para descobrir o que dá para fazer!</p>
+        </div>
+        <button class="back-button" id="backHome">← MENU</button>
+      </div>
+
+      <div class="kitchen-scene" aria-label="Cozinha interativa">
+        <div class="window">
+          <div class="window-sky"></div><div class="window-cloud cloud-one"></div><div class="window-cloud cloud-two"></div>
+          <div class="window-hill"></div><div class="window-sill"></div>
+        </div>
+        <div class="wall-clock">🕒<small>12:00</small></div>
+        <div class="wall-shelf"><span>🪴</span><span>🫙</span><span>🧂</span><span>🪴</span></div>
+        <div class="wall-tile"></div>
+
+        <div class="kitchen-furniture">
+          <button class="scene-fridge" data-station="fridge" aria-label="Abrir a geladeira">
+            <span class="fridge-top"><i></i></span>
+            <span class="fridge-body">
+              <i class="freezer-line"></i><i class="fridge-seam"></i>
+              <i class="fridge-handle handle-left"></i><i class="fridge-handle handle-right"></i>
+            </span>
+          </button>
+          <div class="wall-cabinets"><button data-station="pantry" aria-label="Abrir armário"><i></i><i></i></button><button data-station="pantry" aria-label="Abrir armário"><i></i><i></i></button></div>
+          <div class="wall-window" aria-label="Paisagem ensolarada pela janela"></div>
+          <button class="scene-microwave" data-station="microwave" aria-label="Abrir micro-ondas"><i></i><span>▦</span></button>
+          <div class="counter-appliances">
+            <button class="scene-blender" data-station="blender" aria-label="Usar o liquidificador">
+              <span class="blender-topper"></span><span class="scene-blender-jar"><i class="scene-blender-liquid"></i><i class="scene-blade">✣</i></span><span class="scene-blender-base"><i></i><i></i><i></i></span>
+            </button>
+            <button class="scene-mixer" data-station="mixer" aria-label="Usar batedeira"><span class="mixer-head"><i></i></span><i class="mixer-bowl"></i></button>
+          </div>
+          <button class="scene-cutting-board" data-station="counter" aria-label="Usar a tábua de corte"><span>🔪</span><i>🥕</i></button>
+        </div>
+        <div class="countertop" aria-label="Bancada de madeira para colocar os alimentos">
+          <div class="countertop-work-area" id="workbenchDropzone" aria-label="Coloque aqui o alimento que está segurando">
+            <div class="countertop-food-items" id="workbenchItems"><span class="workbench-empty">Pegue alimentos na geladeira e coloque-os aqui</span></div>
+            <span class="workbench-drop-hint" id="workbenchDropHint">COLOQUE AQUI</span>
+          </div>
+          <div class="counter-front"><span class="counter-brand">MASTER NUTRI <small id="workbenchCount">0/6</small></span><button class="clear-workbench" id="clearWorkbench" type="button" aria-label="Limpar bancada" title="Guardar ingredientes e limpar a bancada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m3 3v7m6-7v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        </div>
+        <button class="scene-sink" data-station="sink" aria-label="Usar pia"><span class="tap"><i></i></span><i class="basin"></i></button>
+        <div class="floor"></div>
+        <div class="kitchen-mascot" aria-label="Chef Amanda Cunha"><img src="assets/chef.png" alt=""/></div>
+        
+      </div>
+
+    </section>
+
+    <section class="screen" id="recipesScreen">
+      <div class="subpage">
+        <button class="back-button" data-back>← VOLTAR</button>
+        <div class="eyebrow">SEU CADERNO DE CHEF</div><h2>Livro de receitas 📖</h2>
+        <p>Em breve, suas receitas favoritas ficarão guardadas aqui.</p>
+        <div class="coming-card">🥞 <b>Receitas em construção!</b><span>Suco natural • Salada colorida • Panqueca • Bolo caseiro</span></div>
+      </div>
+    </section>
+
+    <section class="screen" id="nutritionScreen">
+      <div class="subpage">
+        <button class="back-button" data-back>← VOLTAR</button>
+        <div class="eyebrow">APRENDER TAMBÉM FAZ PARTE DA RECEITA</div><h2>Cantinho da nutrição 🥦</h2>
+        <p>Descubra como os alimentos são classificados de acordo com o grau de processamento.</p>
+        <div class="nutrition-cards">
+          <article><span>🍌🥕🥚</span><b>In natura ou minimamente processados</b><small>Alimentos obtidos diretamente de plantas ou animais, ou submetidos a alterações mínimas.</small></article>
+          <article><span>🧀🥖🥫</span><b>Processados</b><small>Alimentos aos quais são adicionados ingredientes culinários, como sal ou açúcar, para conservação ou preparo.</small></article>
+          <article><span>🥤🍪🍜</span><b>Ultraprocessados</b><small>Formulações industriais com vários ingredientes, frequentemente incluindo aditivos e substâncias de uso industrial.</small></article>
+        </div>
+        <p class="nutrition-note">A classificação considera a natureza e a composição do produto, não apenas a técnica usada para cozinhar.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="fridgeDialog" class="fridge-dialog">
+    <button class="dialog-close" id="closeFridge" aria-label="Fechar geladeira">✕</button>
+    <div class="fridge-title"><span>❄️</span><div><small>VOCÊ ABRIU A</small><h2>Geladeira</h2></div></div>
+    <div class="fridge-open-scene">
+      <div class="fridge-cabinet">
+        <div class="fridge-door left-door" aria-hidden="true"><i class="door-handle"></i></div>
+        <div class="fridge-door right-door" aria-hidden="true"><i class="door-handle"></i></div>
+        <div class="fridge-interior">
+          <div class="fridge-freezer-compartment fridge-shelf-row">
+            <b>❄ FREEZER</b>
+            <button class="food-item" data-food="Frango congelado"><span>🍗</span><small>Frango</small><em class="food-action">PEGAR</em></button>
+            <button class="food-item" data-food="Carne congelada"><span>🥩</span><small>Carne</small><em class="food-action">PEGAR</em></button>
+          </div>
+          <div class="fridge-top-light"></div>
+          <div class="fridge-shelf shelf-one">
+            <button class="food-item" data-food="Leite"><span>🥛</span><small>Leite</small><em class="food-action">PEGAR</em></button>
+            <button class="food-item" data-food="Água"><span>💧</span><small>Água</small><em class="food-action">PEGAR</em></button>
+            <button class="food-item" data-food="Manteiga"><span>🧈</span><small>Manteiga</small><em class="food-action">PEGAR</em></button>
+            <button class="food-item" data-food="Ovos"><span>🥚</span><small>Ovos</small><em class="food-action">PEGAR</em></button>
+            <button class="food-item" data-food="Queijo"><span>🧀</span><small>Queijo</small><em class="food-action">PEGAR</em></button>
+          </div>
+          <div class="fridge-shelf shelf-two">
+            <button class="food-item" data-food="Maçã"><span>🍎</span><small>Maçã</small><em class="food-action">PEGAR</em></button>
+            <button class="food-item" data-food="Laranja"><span>🍊</span><small>Laranja</small><em class="food-action">PEGAR</em></button>
+            <button class="food-item" data-food="Morango"><span>🍓</span><small>Morango</small><em class="food-action">PEGAR</em></button>
+            <button class="food-item" data-food="Uvas"><span>🍇</span><small>Uvas</small><em class="food-action">PEGAR</em></button>
+          </div>
+          <div class="fridge-drawer">
+            <button class="food-item" data-food="Cenoura"><span>🥕</span><small>Cenoura</small><em class="food-action">PEGAR</em></button>
+            <button class="food-item" data-food="Alface"><span>🥬</span><small>Alface</small><em class="food-action">PEGAR</em></button>
+            <button class="food-item" data-food="Tomate"><span>🍅</span><small>Tomate</small><em class="food-action">PEGAR</em></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fridge-selection" id="fridgeSelection">Toque em um alimento para segurá-lo. A geladeira fecha e você poderá colocá-lo na bancada.</div>
+    <button class="primary-button compact" id="finishFridge">VOLTAR À COZINHA</button>
+  </dialog>
+
+
+  <dialog id="blenderDialog" class="blender-dialog">
+    <button class="dialog-close" id="closeBlender" aria-label="Fechar liquidificador">✕</button>
+    <div class="fridge-title"><span>🥤</span><div><small>ESTAÇÃO DE PREPARO</small><h2>Liquidificador</h2><p>Use os ingredientes que você colocou na bancada. Clique ou arraste para dentro do copo.</p></div></div>
+    <div class="blender-workbench">
+      <div class="blender-machine" id="blenderDropzone" aria-label="Solte os ingredientes dentro do liquidificador">
+        <div class="blender-lid"></div>
+        <div class="blender-jar"><div class="blender-fill" id="blenderFill"></div><div class="blender-contents" id="blenderContents"></div><div class="blender-blade">✣</div></div>
+        <div class="blender-base"><span>◉</span><span>Ⅱ</span><span>◉</span></div>
+      </div>
+      <div class="blender-instructions"><b>🔪 Ingredientes na bancada</b><p>Os ingredientes ficam misturados em uma vitamina com a cor natural dos alimentos usados.</p><div class="blender-tray" id="blenderTray"><span class="empty-tray">A bancada está vazia. Pegue alimentos na geladeira e coloque-os nela.</span></div></div>
+    </div>
+    <div class="blender-status" id="blenderStatus">O copo está vazio. Vamos preparar uma vitamina?</div>
+    <div class="blender-controls"><button class="soft-button" id="emptyBlender">Esvaziar copo</button><button class="primary-button compact" id="blendButton" disabled>⚡ LIGAR LIQUIDIFICADOR</button></div><div class="blender-serve" id="blenderServe" hidden><span>Vitamina pronta! Escolha como servir:</span><button class="soft-button" data-serve="copo">🥤 Copo</button><button class="soft-button" data-serve="vasilha">🥣 Vasilha</button></div>
+  </dialog>
+
+
+
+  <dialog id="mixerDialog" class="blender-dialog mixer-dialog">
+    <button class="dialog-close" id="closeMixer" aria-label="Fechar batedeira">✕</button>
+    <div class="fridge-title"><span>🥣</span><div><small>ESTAÇÃO DE PREPARO</small><h2>Batedeira manual</h2><p>Adicione ingredientes e faça movimentos circulares com o mouse para bater a mistura.</p></div></div>
+    <div class="mixer-work-area">
+      <div class="mixing-bowl" id="mixingBowl"><div class="mixing-mixture" id="mixingMixture"></div><span class="mixing-whisk" id="mixingWhisk">✣</span></div>
+      <div class="mixer-side"><b>Ingredientes na bancada</b><div class="blender-tray" id="mixerTray"></div><p id="mixerStatus">Escolha ingredientes e mexa em círculos dentro da tigela.</p><div class="mix-progress"><i id="mixProgress"></i></div><button class="soft-button" id="clearMixer">Esvaziar tigela</button></div>
+    </div>
+    <div class="mixer-serve" id="mixerServe" hidden><span>Mistura pronta! Escolha como servir:</span><button class="soft-button" data-mixer-serve="copo">🥤 Copo</button><button class="soft-button" data-mixer-serve="vasilha">🥣 Vasilha</button></div>
+  </dialog>
+
+  <dialog id="pantryDialog" class="pantry-dialog">
+    <button class="dialog-close" id="closePantry" aria-label="Fechar despensa">✕</button>
+    <div class="fridge-title"><span>🗄️</span><div><small>ARMÁRIO ABERTO</small><h2>Despensa</h2></div></div>
+    <div class="pantry-cupboard" id="pantryCupboard">
+      <div class="pantry-shelf">
+        <button class="food-item pantry-food" data-pantry-food="Farinha de trigo"><span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 12h28l-3 9 7 32H14l7-32z" fill="#e8c58b" stroke="#94613a" stroke-width="3"/><path d="M21 22h22M19 45h26" stroke="#fff1d2" stroke-width="3"/><path d="M25 30h14" stroke="#b68a55" stroke-width="3"/><path d="M25 8h14" stroke="#94613a" stroke-width="3"/></svg></span><small>Farinha</small><em class="food-action">PEGAR</em></button>
+        <button class="food-item pantry-food" data-pantry-food="Açúcar"><span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 25h40l-5 25H17z" fill="#e9f5f5" stroke="#678b8b" stroke-width="3"/><path d="M10 24q22-9 44 0" fill="#fff" stroke="#678b8b" stroke-width="3"/><g fill="#fff" stroke="#c8d7d5"><path d="M22 17l5-6 5 6-5 5z"/><path d="M35 15l5-5 5 5-5 5z"/></g></svg></span><small>Açúcar</small><em class="food-action">PEGAR</em></button>
+        <button class="food-item pantry-food" data-pantry-food="Óleo"><span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 8h14v9l7 7v29H18V24l7-7z" fill="#f5c84c" stroke="#9c7132" stroke-width="3"/><path d="M25 8h14v7H25z" fill="#d98a35" stroke="#9c7132" stroke-width="2"/><path d="M22 34h20" stroke="#fff1a8" stroke-width="4"/><path d="M25 42h14" stroke="#d99c31" stroke-width="3"/></svg></span><small>Óleo</small><em class="food-action">PEGAR</em></button>
+        <button class="food-item pantry-food" data-pantry-food="Sal"><span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 17h20l5 36H17z" fill="#f7f4e8" stroke="#9c9a8c" stroke-width="3"/><path d="M24 10h16v8H24z" fill="#d8d5ca" stroke="#888579" stroke-width="3"/><path d="M28 7v4m8-4v4" stroke="#777" stroke-width="2"/><path d="M23 35h18" stroke="#d6d0c2" stroke-width="3"/></svg></span><small>Sal</small><em class="food-action">PEGAR</em></button>
+      </div>
+      <div class="pantry-shelf">
+        <button class="food-item pantry-food" data-pantry-food="Arroz"><span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M17 12h30l-3 41H20z" fill="#f0d8a4" stroke="#9b7143" stroke-width="3"/><path d="M20 23h24" stroke="#fff0cb" stroke-width="4"/><g fill="#fffdf0"><ellipse cx="27" cy="34" rx="2" ry="4"/><ellipse cx="36" cy="38" rx="2" ry="4"/><ellipse cx="30" cy="45" rx="2" ry="4"/></g></svg></span><small>Arroz</small><em class="food-action">PEGAR</em></button>
+        <button class="food-item pantry-food" data-pantry-food="Feijão"><span><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#8a4b32" stroke="#542b20" stroke-width="2"><path d="M13 24q3-12 15-5t2 17q-13 8-17-12z"/><path d="M34 17q12-8 17 4t-9 16q-13-4-8-20z"/><path d="M24 40q9-10 17 1t-5 14q-13-1-12-15z"/></g><path d="M18 22q5-3 8 1M39 22q5-3 8 1" stroke="#d79a70" stroke-width="2" fill="none"/></svg></span><small>Feijão</small><em class="food-action">PEGAR</em></button>
+        <button class="food-item pantry-food" data-pantry-food="Aveia"><span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 31h40l-6 21H18z" fill="#d9a45e" stroke="#875b34" stroke-width="3"/><path d="M12 31q20-12 40 0" fill="#fff0d4" stroke="#875b34" stroke-width="3"/><g fill="#d6b477"><ellipse cx="24" cy="25" rx="3" ry="6" transform="rotate(-25 24 25)"/><ellipse cx="34" cy="22" rx="3" ry="6" transform="rotate(18 34 22)"/><ellipse cx="43" cy="26" rx="3" ry="6" transform="rotate(-18 43 26)"/></g></svg></span><small>Aveia</small><em class="food-action">PEGAR</em></button>
+      </div>
+    </div>
+    <button class="primary-button compact" id="closePantryBottom">VOLTAR À COZINHA</button>
+  </dialog>
+
+  <dialog id="microwaveDialog" class="microwave-dialog">
+    <button class="dialog-close" id="closeMicrowave" aria-label="Fechar micro-ondas">✕</button>
+    <div class="fridge-title"><span>♨️</span><div><small>ESTAÇÃO DE AQUECIMENTO</small><h2>Micro-ondas</h2></div></div>
+    <div class="microwave-scene">
+      <div class="microwave-cavity">
+        <div class="microwave-bowl" id="microwaveBowl"><div class="microwave-food" id="microwaveFood" aria-label="Alimento selecionado"></div></div>
+        <div class="microwave-platter" id="microwavePlatter"></div>
+      </div>
+      <div class="microwave-controls-panel">
+        <div class="microwave-display" id="microwaveDisplay">00:00</div>
+        <p id="microwaveStatus">Escolha um alimento da bancada.</p>
+        <button class="soft-button compact" id="placeMicrowaveFood" disabled>COLOCAR NO MICRO-ONDAS</button>
+        <button class="primary-button compact" id="startMicrowave" disabled>▶ AQUECER</button>
+      </div>
+    </div>
+    <div class="microwave-food-list" id="microwaveFoodList">Selecione um alimento da bancada para aquecer.</div>
+  </dialog>
+
+
+  <dialog id="cuttingDialog" class="prep-dialog cutting-dialog">
+    <button class="dialog-close" id="closeCutting" aria-label="Fechar tábua">✕</button>
+    <div class="dialog-head"><span>🔪</span><div><small>ESTAÇÃO DE PREPARO</small><h2>Tábua de corte</h2></div></div>
+    <p class="prep-intro">Escolha um ingrediente da bancada. Acompanhe o corte e ele volta pronto para a receita.</p>
+    <div class="cutting-game">
+      <div class="cutting-board-visual" id="cuttingStage">
+        <div class="cutting-board-groove"></div>
+        <span class="cutting-food" id="cuttingFood">🥕</span>
+        <span class="cutting-knife" aria-hidden="true">🔪</span>
+        <span class="cutting-slices" aria-hidden="true">▰ ▰ ▰</span>
+      </div>
+      <div class="prep-status" id="cuttingStatus">Selecione um alimento abaixo.</div>
+      <div class="prep-progress"><i id="cuttingProgress"></i></div>
+    </div>
+    <h3 class="prep-section-title">INGREDIENTES NA BANCADA</h3>
+    <div class="cutting-food-list" id="cuttingFoodList"></div>
+    <button class="primary-button compact" id="finishCutting">VOLTAR À COZINHA</button>
+  </dialog>
+
+  <dialog id="sinkDialog" class="prep-dialog sink-dialog">
+    <button class="dialog-close" id="closeSink" aria-label="Fechar pia">✕</button>
+    <div class="dialog-head"><span>🚰</span><div><small>ESTAÇÃO DE HIGIENIZAÇÃO</small><h2>Pia</h2></div></div>
+    <p class="prep-intro">Selecione uma fruta ou verdura da bancada para lavar.</p>
+    <div class="sink-game">
+      <div class="sink-visual" id="sinkVisual">
+        <div class="sink-faucet"><i></i></div>
+        <div class="sink-water-stream"></div>
+        <div class="sink-basin"><span id="sinkFood">🥬</span><i class="sink-water-ripple"></i></div>
+        <span class="sink-sparkle sparkle-one">✦</span><span class="sink-sparkle sparkle-two">✧</span>
+      </div>
+      <div class="prep-status" id="sinkStatus">A pia está pronta. Escolha um alimento.</div>
+      <div class="prep-progress"><i id="sinkProgress"></i></div>
+    </div>
+    <h3 class="prep-section-title">FRUTAS E VERDURAS NA BANCADA</h3>
+    <div class="sink-food-list" id="sinkFoodList"></div>
+    <button class="primary-button compact" id="closeSinkBottom">VOLTAR À COZINHA</button>
+  </dialog>
+
+  <dialog id="stationDialog" class="station-dialog">
+    <button class="dialog-close" id="closeStation">✕</button>
+    <div class="dialog-head"><span id="stationEmoji">🍳</span><div><small>ESTAÇÃO DE PREPARO</small><h2 id="stationTitle">Fogão</h2></div></div>
+    <p id="stationDescription"></p>
+    <div class="station-actions" id="stationActions"></div>
+    <div class="dialog-buttons"><button class="primary-button compact" id="closeStationBottom">VOLTAR À COZINHA</button></div>
+  </dialog>
+
+  <dialog id="infoDialog" class="info-dialog">
+    <button class="dialog-close" id="closeInfo">✕</button>
+    <div class="dialog-emoji" id="infoEmoji">📖</div><h2 id="infoTitle"></h2><p id="infoText"></p>
+    <button class="primary-button compact" id="infoOk">ENTENDI!</button>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/main.js"></script>
+</body>
+</html>

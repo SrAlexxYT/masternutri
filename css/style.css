@@ -1,0 +1,2002 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap');
+:root{--orange:#ff8a26;--orange2:#ef6428;--yellow:#ffdf45;--red:#ef5550;--teal:#20c7bd;--blue:#54a9e8;--cream:#fff8e8;--ink:#633a25;--green:#71bf58}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:16px;background:radial-gradient(circle at 10% 20%,#ffe98d 0 5px,transparent 6px),linear-gradient(135deg,#ffd05d,#ff9847 58%,#ff7950);background-size:85px 85px,auto;font-family:'Fredoka','Trebuchet MS',sans-serif;color:var(--ink)}
+button{font:inherit;cursor:pointer}.app{width:min(1240px,100%);min-height:calc(100vh - 32px);margin:auto;background:#fff5d9;border:7px solid #fff;border-radius:27px;overflow:hidden;box-shadow:0 10px 0 #c85c30,0 20px 50px #69381e55;position:relative}
+.topbar{height:64px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;background:#fffdf4;border-bottom:3px dashed #f3bf61;position:relative;z-index:5}
+.brand{text-decoration:none;color:#e95e25;font-weight:800;letter-spacing:1px;font-size:20px}.brand span{font-size:25px;vertical-align:middle}.top-actions{display:flex;align-items:center;gap:12px}.score-pill{background:#fff0a9;border:2px solid #e9b341;border-radius:99px;padding:7px 13px;font-size:13px}.sound-toggle{width:38px;height:38px;border:2px solid #e5a74a;border-radius:50%;background:white;font-size:18px}
+.screen{display:none;min-height:calc(100vh - 125px);padding:25px 32px 28px}.screen.active{display:block}
+#homeScreen{position:relative;overflow:hidden;background:radial-gradient(circle at 80% 35%,#ffe77e 0 20%,transparent 20.5%),linear-gradient(135deg,#fff4ce,#ffdda0)}.home-content{max-width:1050px;min-height:570px;margin:auto;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}.home-copy{width:54%;padding:35px 0}.ribbon,.eyebrow{display:inline-block;background:var(--teal);color:white;padding:6px 14px;border-radius:99px;font-weight:800;font-size:11px;letter-spacing:1px;box-shadow:0 3px #138f89;transform:rotate(-1deg)}
+h1{font-size:clamp(60px,8vw,105px);line-height:.8;margin:22px 0;color:#fff;font-weight:800;letter-spacing:-3px;-webkit-text-stroke:2px #a84624;text-shadow:0 5px #a84624,0 10px #d45a28;transform:rotate(-3deg)}h1 span{color:#ffdf45} .home-copy>p{font-size:22px;line-height:1.25;font-weight:600;color:#89502e;max-width:440px;margin:28px 0}
+.primary-button{border:3px solid #a84420;border-radius:16px;padding:14px 20px;background:linear-gradient(#ffa33d,#f15d29);color:white;font-weight:800;font-size:18px;box-shadow:0 6px #a84420,0 9px 14px #88401f33;transition:.12s}.primary-button:hover{filter:brightness(1.07);transform:translateY(-2px)}.primary-button:active{transform:translateY(4px);box-shadow:0 2px #a84420}.primary-button span{margin-left:20px}.home-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.soft-button{border:2px solid #d7a24d;border-radius:12px;background:#fffdf5;color:#80502b;padding:10px 13px;font-weight:700;box-shadow:0 3px #d7a24d}.soft-button:hover{background:#fff0b8}.home-mascot{width:42%;height:430px;display:grid;place-items:center;position:relative}.tomato{font-size:clamp(190px,25vw,290px);filter:drop-shadow(0 13px 0 #a84c3155);animation:bob 2.8s ease-in-out infinite}.bubble{position:absolute;top:12px;right:4px;background:white;border:3px solid #d87935;border-radius:20px;padding:13px 19px;font-weight:700;text-align:center;z-index:2;box-shadow:0 4px #d87935;transform:rotate(5deg)}.mascot-caption{position:absolute;bottom:6px;background:var(--yellow);border:2px solid #c77a2b;border-radius:99px;padding:6px 17px;font-size:12px;font-weight:800}.home-decor{position:absolute;font-size:70px;opacity:.35}.decor-a{left:4%;bottom:8%}.decor-b{right:4%;top:12%}footer{text-align:center;padding:12px;font-size:10px;letter-spacing:1px;font-weight:800;color:#a16c43;background:#fff9e9}
+.kitchen-screen{background:linear-gradient(#fff4d5,#ffe6ad)}.kitchen-heading{display:flex;align-items:center;justify-content:space-between;margin:0 auto 16px;max-width:1100px}.kitchen-heading h2,.subpage h2{font-size:34px;margin:7px 0 0;color:#e7662a}.kitchen-heading h2 span{font-size:26px}.kitchen-heading p,.subpage>p{margin:3px 0;color:#936444}.back-button{border:2px solid #d69a42;border-radius:12px;padding:10px 16px;background:#fffdf5;color:#80502b;font-weight:800;box-shadow:0 3px #d69a42}
+.kitchen-scene{height:420px;max-width:1100px;margin:auto;position:relative;overflow:hidden;border:5px solid #fff;border-radius:20px;background:linear-gradient(#ffdf9e 0 66%,#d8894a 66% 69%,#f4bc70 69%);box-shadow:0 6px 0 #d59a50}
+.window{position:absolute;left:5%;top:7%;width:190px;height:135px;border:9px solid #fff4d6;border-radius:9px;background:#74d8ed;box-shadow:0 3px #bd8047}.window-sky{position:absolute;inset:0;background:linear-gradient(#7edaf0,#d4f8ff)}.window-cloud{position:absolute;background:#fff;border-radius:50px;width:60px;height:18px;top:26px;left:25px}.window-cloud:after{content:"";position:absolute;background:#fff;width:25px;height:25px;border-radius:50%;left:12px;top:-12px}.cloud-two{left:105px;top:62px;transform:scale(.7)}.window-hill{position:absolute;bottom:0;left:0;right:0;height:40px;background:#7bc66c;clip-path:polygon(0 100%,0 65%,25% 30%,48% 75%,75% 15%,100% 65%,100% 100%)}.window-sill{position:absolute;bottom:-7px;left:-8px;right:-8px;height:12px;background:#fff2d0}
+.wall-clock{position:absolute;right:8%;top:5%;width:55px;height:55px;border-radius:50%;background:#fff8df;border:5px solid #d88b45;display:grid;place-items:center;font-size:24px}.wall-clock small{position:absolute;font-size:8px;bottom:3px;font-weight:800}.wall-shelf{position:absolute;right:21%;top:8%;width:190px;height:13px;background:#b87540;border-radius:4px;display:flex;justify-content:space-around;align-items:flex-end;padding:0 7px}.wall-shelf span{font-size:25px;transform:translateY(-8px)}.wall-tile{position:absolute;left:0;right:0;top:48%;height:18%;opacity:.25;background-image:linear-gradient(90deg,#fff 2px,transparent 2px),linear-gradient(#fff 2px,transparent 2px);background-size:70px 55px}
+.station-row{position:absolute;z-index:2;left:3%;right:3%;top:35%;height:48%;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,1fr);gap:9px}
+.station{min-width:0;border:3px solid #fff5dc;border-radius:13px;background:linear-gradient(#fffdf3,#f9d9a2);box-shadow:0 4px 0 #bd8047,0 6px 10px #73401d25;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#754325;padding:5px 3px;transition:.14s;position:relative;overflow:hidden}
+.station:before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:var(--station-color,#ff9a35)}.station:hover{transform:translateY(-5px) scale(1.025);filter:brightness(1.04);z-index:3}.station:active{transform:translateY(2px);box-shadow:0 2px #bd8047}.station-emoji{font-size:clamp(28px,4vw,46px);line-height:1.15;filter:drop-shadow(0 2px 0 #d49b62)}.station b{font-size:clamp(9px,1.1vw,12px);margin-top:4px}.station small{font-size:clamp(7px,.85vw,10px);color:#a17450;text-align:center}
+.fridge{--station-color:#52b8e9}.pantry{--station-color:#b77a45}.sink{--station-color:#2cbec5}.counter{--station-color:#f3b33e}.blender{--station-color:#7dc75a}.mixer{--station-color:#d78ac9}.microwave{--station-color:#777f92}.stove{--station-color:#f06a42}.oven{--station-color:#db6541}.juicer{--station-color:#ff9b2f}
+.countertop{position:absolute;z-index:3;bottom:17%;left:0;right:0;height:16px;background:#f8d59a;border-top:5px solid #fff0c9;border-bottom:4px solid #c77b42}.lower-cabinets{position:absolute;z-index:2;bottom:0;left:0;right:0;height:18%;display:flex;justify-content:space-evenly;background:#d98d4c;border-top:4px solid #b66c3b}.lower-cabinets span{width:18%;height:85%;margin-top:5px;border:4px solid #f3c27d;border-radius:6px;background:linear-gradient(90deg,#cb7a40,#e49b55);display:grid;place-items:center;color:#f7d29b;font-size:25px}.floor{position:absolute;bottom:0;left:0;right:0;height:8%;background:repeating-linear-gradient(90deg,#d38a50 0 75px,#c87c45 75px 78px)}.kitchen-mascot{position:absolute;z-index:4;right:1%;bottom:1%;font-size:40px;filter:drop-shadow(0 3px #9d522f)}.kitchen-mascot span{position:absolute;white-space:nowrap;right:43px;top:2px;font-size:10px;background:#fff;border:2px solid #d87935;border-radius:10px;padding:5px;color:#8a4b2c}.scene-hint{position:absolute;z-index:4;bottom:3%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff4cfdd;border:2px dashed #e3a64e;border-radius:99px;padding:5px 15px;font-size:10px;font-weight:800;color:#9b612f}
+.inventory{max-width:1100px;margin:18px auto 0;background:#fffdf4;border:3px solid #f3c36d;border-radius:16px;padding:12px 15px;box-shadow:0 4px #e2ac55}.inventory-title{display:flex;align-items:center;gap:10px;margin-bottom:10px}.inventory-title>span{font-size:28px}.inventory-title b{display:block;font-size:13px;color:#87502d}.inventory-title small{display:block;color:#ae8056;font-size:10px}.ingredient-list{display:flex;gap:8px;overflow-x:auto;padding:3px 2px 7px}.ingredient{flex:0 0 74px;border:2px solid #f0d29a;border-radius:11px;background:#fff8e9;padding:7px 3px 5px;font-size:25px;display:flex;flex-direction:column;align-items:center;gap:3px;box-shadow:0 2px #e4c18a}.ingredient span{font-size:10px;font-weight:700;color:#895b37}.ingredient:hover{transform:translateY(-3px);background:#fff0c3}
+.subpage{max-width:1000px;margin:10px auto}.subpage h2{font-size:42px}.coming-card{margin-top:25px;padding:30px;border:3px dashed #e6b45c;border-radius:20px;background:#fff9e9;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:22px;color:#e56c2b}.coming-card span{font-size:14px;color:#926746}.nutrition-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:25px}.nutrition-cards article{background:#fffdf5;border:3px solid #f1c46c;border-radius:17px;padding:18px;display:flex;flex-direction:column;gap:9px}.nutrition-cards article span{font-size:34px}.nutrition-cards b{color:#d9682e}.nutrition-cards small{line-height:1.45;color:#8d684b}.nutrition-note{font-size:12px!important;background:#fff1c6;padding:12px;border-radius:10px;margin-top:18px!important}
+.station-dialog,.info-dialog{width:min(520px,calc(100% - 25px));border:5px solid #fff0c5;border-radius:24px;padding:26px;background:#fffaf0;color:var(--ink);box-shadow:0 9px #b84e27}.station-dialog::backdrop,.info-dialog::backdrop{background:#3d251a99;backdrop-filter:blur(3px)}.dialog-close{position:absolute;right:12px;top:12px;border:0;border-radius:50%;width:32px;height:32px;background:#ffe5cf;color:#a34d2b;font-weight:800}.dialog-head{display:flex;align-items:center;gap:15px}.dialog-head>span{font-size:55px}.dialog-head small{font-size:10px;font-weight:800;color:#b17a4c;letter-spacing:1px}.dialog-head h2{margin:0;color:#e76528;font-size:29px}.station-dialog>p,.info-dialog p{color:#80583b;line-height:1.5}.station-actions{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.action-chip{border:2px solid #e5b65f;background:#fff2ca;border-radius:10px;padding:9px 12px;color:#81502d;font-weight:700}.action-chip:hover{background:#ffe49a}.selected-ingredients{min-height:42px;background:#fff0d0;border-radius:10px;padding:11px;color:#94613b;font-size:13px}.dialog-buttons{display:flex;justify-content:space-between;gap:10px;margin-top:17px;flex-wrap:wrap}.compact{font-size:13px;padding:10px 14px}.dialog-emoji{text-align:center;font-size:48px}.info-dialog{text-align:center}.info-dialog h2{color:#e76528}.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#593a27;color:white;padding:11px 18px;border-radius:99px;font-size:13px;font-weight:700;transition:.2s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-13px) rotate(3deg)}}
+@media(max-width:800px){body{padding:5px}.app{border-width:4px;border-radius:18px}.screen{padding:18px 12px}.home-content{min-height:650px;display:block;padding-top:30px}.home-copy{width:100%;padding:15px 4px}.home-mascot{position:absolute;width:58%;height:260px;right:7%;bottom:0}.tomato{font-size:180px}.bubble{top:0}.home-copy>p{font-size:18px;max-width:320px}.station-row{left:2%;right:2%;gap:5px}.station{border-width:2px}.station-emoji{font-size:27px}.station b{font-size:8px}.station small{display:none}.kitchen-scene{height:390px}.window{width:120px;height:90px}.wall-shelf{right:17%;width:135px}.wall-clock{right:4%;transform:scale(.8)}.scene-hint{font-size:8px}.kitchen-mascot{font-size:29px}.nutrition-cards{grid-template-columns:1fr}.kitchen-heading h2{font-size:27px}.kitchen-heading p{font-size:12px}.back-button{padding:8px;font-size:11px}}
+@media(max-width:460px){.topbar{padding:0 10px}.brand{font-size:15px}.score-pill{font-size:11px}.station-row{grid-template-columns:repeat(5,1fr);top:33%;height:52%}.station-emoji{font-size:22px}.station b{font-size:7px}.window{left:3%;top:5%;width:105px}.wall-shelf{right:20%;top:8%;width:100px}.kitchen-scene{height:355px}.scene-hint{bottom:2%;font-size:7px}.home-links{gap:7px}.soft-button{font-size:11px;padding:8px}.primary-button{font-size:15px}}
+
+
+/* Etapa 3 — objetos de cozinha desenhados, em vez de botões com emojis soltos */
+.station-row{top:34%;height:49%;gap:10px}
+.station{background:transparent;border:0;box-shadow:none;overflow:visible;justify-content:flex-end;gap:5px;padding:0 2px 4px}
+.station:before{display:none}
+.station:hover{transform:translateY(-4px) scale(1.035);filter:none}
+.station b{background:#fff8e5;border:2px solid #e6bb73;border-radius:99px;padding:4px 7px;box-shadow:0 2px #c88b4c;color:#754325;white-space:nowrap}
+.appliance-art{height:100px;width:100%;max-width:135px;position:relative;display:flex;align-items:center;justify-content:center;border:4px solid #fff3d7;border-radius:12px;background:linear-gradient(145deg,#fffdf4,#f2c98e);box-shadow:0 6px 0 #b97843,0 8px 12px #78411d35;overflow:hidden}
+.appliance-art:before{content:"";position:absolute;inset:0 0 auto;height:9px;background:var(--station-color,#f2a33c)}
+.appliance-art>i{font-style:normal;font-size:43px;z-index:1;filter:drop-shadow(0 2px 0 #b88b5d)}
+.appliance-art>em{font-style:normal;position:absolute;right:8px;bottom:3px;font-size:22px}
+.fridge-art{background:linear-gradient(90deg,#d7eff7,#fff 45%,#d2eaf2);border:5px solid #b3d4df;border-radius:9px;max-width:115px}
+.fridge-art:before{height:100%;width:48%;left:0;right:auto;background:linear-gradient(90deg,#d4e8ed,#f8ffff);border-right:3px solid #9fc3d1}
+.fridge-art .fridge-freezer{position:absolute;left:0;right:0;top:35%;height:3px;background:#9fc3d1;z-index:2}
+.fridge-art .fridge-handle{position:absolute;right:12px;top:17px;width:5px;height:22px;background:#8eb7c5;border-radius:5px;z-index:3}
+.fridge-art em{left:5px;right:auto;bottom:0;font-size:18px}
+.pantry-art{background:linear-gradient(90deg,#d69a5c,#f0c17c)}
+.pantry-art>i{position:absolute;left:10%;right:10%;height:3px;background:#a96839;top:43%}
+.pantry-art>i:nth-child(2){top:72%}
+.pantry-art em{font-size:25px;right:10px;bottom:8px}
+.sink-art{background:linear-gradient(#d9f4f2,#fff)}
+.sink-art>i{position:absolute;bottom:12px;width:75%;height:25px;border:5px solid #7aaeb4;border-top-width:3px;border-radius:4px 4px 16px 16px;background:#9ce6e6}
+.sink-art em{top:10px;left:40%;font-size:32px}
+.counter-art{background:linear-gradient(#f7d7a4,#c98c51)}
+.counter-art>i{font-size:38px}
+.blender-art{background:linear-gradient(#e3f5d8,#fff)}
+.blender-art>i{font-size:48px}
+.blender-art em{font-size:17px}
+.mixer-art{background:linear-gradient(#f8e3f3,#fff)}
+.mixer-art>i{font-size:49px}
+.mixer-art em{font-size:19px}
+.microwave-art{background:linear-gradient(#d8dce4,#fff);border-color:#aeb5c2}
+.microwave-art>i{position:absolute;left:12px;right:35px;top:18px;bottom:15px;background:#546274;border:4px solid #8993a3;border-radius:5px;color:#b7eff1;display:grid;place-items:center;font-size:35px}
+.microwave-art em{right:5px;top:31px;font-size:17px}
+.stove-art{background:linear-gradient(#c8cbd0,#fff);border-color:#aeb2b9}
+.stove-art>i{font-size:43px}
+.stove-art em{font-size:18px}
+.oven-art{background:linear-gradient(#f1c6a4,#fff);border-color:#d99b72}
+.oven-art>i{position:absolute;inset:16px 12px 12px;background:#754b3a;border:5px solid #b46d48;border-radius:7px;color:#ffd17b;display:grid;place-items:center;font-size:32px}
+.oven-art em{right:4px;top:1px;font-size:15px}
+.juicer-art{background:linear-gradient(#fff0c2,#fff)}
+.juicer-art>i{font-size:43px}
+.juicer-art em{font-size:21px}
+.station-dialog{z-index:5}
+.fridge-dialog{width:min(760px,calc(100% - 24px));max-height:92vh;overflow:auto;position:relative;border:6px solid #fff0c5;border-radius:26px;padding:25px;background:#fffaf0;color:#633a25;box-shadow:0 10px #b84e27}
+.fridge-dialog::backdrop{background:#3d251aab;backdrop-filter:blur(4px)}
+.fridge-title{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.fridge-title>span{font-size:42px}.fridge-title small{font-size:10px;letter-spacing:1px;font-weight:800;color:#a9774d}.fridge-title h2{margin:0;color:#e76528;font-size:30px}.fridge-title p{margin:0;color:#8d684b;font-size:13px}
+.fridge-open-scene{display:flex;gap:18px;align-items:center;justify-content:center;min-height:330px;background:linear-gradient(#ffedc4,#f5d49d);border:3px dashed #e6b45c;border-radius:18px;padding:18px}
+.fridge-cabinet{position:relative;width:390px;height:300px;flex:0 1 390px;perspective:1000px}
+.fridge-interior{position:absolute;inset:0 0 0 10px;background:linear-gradient(90deg,#b9d5d9,#e9f6f3 15%,#f8ffff 50%,#d5e7e5);border:8px solid #91b7c0;border-radius:12px;box-shadow:inset 0 0 20px #557e8433;display:flex;flex-direction:column;justify-content:space-around;padding:15px 12px 12px 25px}
+.fridge-top-light{position:absolute;top:8px;left:50%;width:60px;height:7px;border-radius:50%;background:#fff4a5;box-shadow:0 0 15px 8px #fff4a566}
+.fridge-shelf{height:70px;border-bottom:8px solid #a6c5c5;border-radius:3px;display:flex;align-items:flex-end;justify-content:space-around;padding:0 10px 4px;position:relative}
+.fridge-shelf:after{content:"";position:absolute;bottom:-8px;left:0;right:0;height:5px;background:#f8ffff}
+.fridge-drawer{height:65px;border:5px solid #a6c5c5;border-radius:7px;background:#d7eeee;display:flex;align-items:center;justify-content:space-around}
+.food-item{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:52px;border-radius:9px;padding:3px;transition:.12s}
+.food-item span{font-size:30px;filter:drop-shadow(0 2px 1px #71502a44)}
+.food-item small{font-size:10px;color:#526c68;font-weight:700}
+.food-item:hover{background:#fff4c8;transform:translateY(-5px) scale(1.08)}
+.fridge-door{position:absolute;top:0;bottom:0;width:51%;background:linear-gradient(90deg,#effbfc,#c9e3e8 70%,#b0d0d8);border:7px solid #8eb7c0;border-radius:10px;box-shadow:inset 0 0 0 3px #ffffff99,0 4px 9px #557e8444;z-index:3;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;transition:transform .85s cubic-bezier(.2,.75,.25,1)}
+.fridge-door span{font-size:11px;letter-spacing:2px;font-weight:800;color:#79a5af;text-align:center}
+.left-door{left:0;transform-origin:left center;transform:rotateY(-112deg)}
+.right-door{right:0;transform-origin:right center;transform:rotateY(112deg)}
+.door-handle{position:absolute;top:36%;width:7px;height:55px;background:#82aab4;border-radius:9px;box-shadow:inset 1px 0 #dff7f7}
+.left-door .door-handle{right:10px}.right-door .door-handle{left:10px}
+.fridge-side-note{max-width:155px;font-size:13px;line-height:1.5;color:#8a623e;background:#fff9e9;border:2px solid #eac47a;border-radius:14px;padding:12px}
+.fridge-selection{margin:12px 0;background:#fff0d0;border-radius:10px;padding:10px 13px;color:#91623e;font-size:13px;min-height:38px}
+.fridge-dialog>.primary-button{display:block;margin-left:auto}
+@media(max-width:650px){.station-row{top:34%;height:49%;gap:5px}.appliance-art{height:75px;border-width:3px}.appliance-art>i{font-size:30px}.station b{font-size:7px;padding:3px 5px}.fridge-open-scene{flex-direction:column;padding:12px}.fridge-cabinet{width:min(100%,360px);height:270px;flex-basis:270px}.fridge-side-note{max-width:none}.fridge-shelf{height:62px}.food-item span{font-size:25px}}
+
+
+/* Interação física: portas, mãozinha e liquidificador */
+.left-door{transform:rotateY(0deg)}
+.right-door{transform:rotateY(0deg)}
+.fridge-dialog.is-open .left-door{transform:rotateY(-112deg)}
+.fridge-dialog.is-open .right-door{transform:rotateY(112deg)}
+.food-item.picked{opacity:.25;transform:scale(.85);filter:grayscale(1)}
+.blender-dialog{width:min(820px,calc(100% - 24px));max-height:92vh;overflow:auto;position:relative;border:6px solid #fff0c5;border-radius:26px;padding:25px;background:#fffaf0;color:#633a25;box-shadow:0 10px #b84e27}
+.blender-dialog::backdrop{background:#3d251aab;backdrop-filter:blur(4px)}
+.blender-workbench{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;background:linear-gradient(#ffedc4,#f5d49d);border:3px dashed #e6b45c;border-radius:18px;padding:20px;min-height:330px}
+.blender-machine{width:220px;height:280px;margin:auto;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transition:.2s}
+.blender-jar{position:relative;width:125px;height:185px;border:7px solid #9fc4c4;border-top:0;border-radius:12px 12px 30px 30px;background:linear-gradient(90deg,#ffffffaa,#d9f5f1aa 35%,#ffffff77);overflow:hidden;box-shadow:inset 0 0 12px #6b9b9b55;z-index:2}
+.blender-lid{width:145px;height:19px;background:linear-gradient(#d9e7e7,#91b6b8);border:4px solid #7fa6a9;border-radius:9px 9px 4px 4px;z-index:3}
+.blender-fill{position:absolute;bottom:0;left:0;right:0;height:0;background:linear-gradient(#ffda62aa,#f18b36dd);transition:height .45s;border-radius:0 0 20px 20px}
+.blender-contents{position:absolute;inset:12px 4px 10px;display:flex;align-items:center;justify-content:center;align-content:center;flex-wrap:wrap;gap:3px;z-index:2}
+.blender-piece{font-size:29px;filter:drop-shadow(0 2px 1px #654)}
+.blender-blade{position:absolute;bottom:13px;left:0;right:0;text-align:center;color:#819b9b;font-size:25px;z-index:4}
+.blender-base{height:66px;width:160px;background:linear-gradient(90deg,#d7e2e1,#fff,#aabfbd);border:6px solid #8daaa8;border-radius:12px 12px 22px 22px;display:flex;align-items:center;justify-content:space-evenly;color:#53716f;font-size:22px;box-shadow:0 7px #7b9995}
+.blender-base span{background:#edf6f2;border:2px solid #9db8b4;border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
+.blender-instructions{background:#fff9e9;border:2px solid #eac47a;border-radius:15px;padding:15px;min-height:220px}
+.blender-instructions>b{font-size:17px}.blender-instructions p{font-size:12px;color:#8a623e}
+.blender-tray{display:flex;flex-wrap:wrap;gap:8px;min-height:110px;align-content:flex-start}
+.blender-food{border:2px solid #e5bd73;border-radius:12px;background:#fff;padding:7px;min-width:64px;display:flex;flex-direction:column;align-items:center;gap:3px;touch-action:none;cursor:grab;box-shadow:0 3px #d8ad63}
+.blender-food span{font-size:29px}.blender-food small{font-size:10px;font-weight:700;color:#80583b}
+.blender-food:active{cursor:grabbing}.blender-food.being-dragged{opacity:.25}
+.empty-tray{font-size:12px;color:#a27b57;padding:10px}
+.blender-status{margin:13px 0;background:#fff0d0;border-radius:10px;padding:11px 14px;font-size:13px;color:#91623e}
+.blender-controls{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#blenderDropzone.drop-ready{filter:drop-shadow(0 0 14px #7acb61);transform:scale(1.04)}
+.drag-food{position:fixed;z-index:1000;transform:translate(-50%,-50%) scale(1.2);pointer-events:none;border:2px solid #e5bd73;border-radius:12px;background:#fff7d8;padding:8px;display:flex;flex-direction:column;align-items:center;box-shadow:0 7px 18px #49351f55;font-size:26px}
+.drag-food small{font-size:10px}
+.blending .blender-contents{animation:shake .12s linear infinite alternate}
+.blending .blender-fill{background:linear-gradient(#ffdb60,#e9a52b);filter:saturate(1.5)}
+.blending .blender-machine{animation:machine-shake .13s linear infinite alternate}
+.smoothie{font-size:68px;animation:pop .5s ease-out}
+.pop-in{animation:pop .25s ease-out}
+@keyframes shake{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes machine-shake{from{transform:translateX(-2px)}to{transform:translateX(2px)}}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+@media(max-width:650px){.blender-workbench{grid-template-columns:1fr;padding:12px}.blender-machine{height:245px;transform:scale(.88);margin:-8px auto}.blender-instructions{min-height:0}.blender-dialog{padding:18px}}
+
+/* CENÁRIO IMERSIVO — eletrodomésticos fazem parte da cozinha, não são cartões */
+.kitchen-scene{height:560px;max-width:1160px;border-radius:18px;background:linear-gradient(#ffdfa7 0 58%,#c77b43 58% 61%,#f0c17a 61% 100%);}
+.wall-tile{top:27%;height:31%;opacity:.8;background:repeating-linear-gradient(0deg,transparent 0 43px,#fff4d9 44px 47px),repeating-linear-gradient(90deg,transparent 0 68px,#fff4d9 69px 72px)}
+.wall-shelf{top:19%;left:29%;right:29%;height:12%;z-index:1}
+.kitchen-furniture{position:absolute;inset:0;z-index:3;pointer-events:none}
+.kitchen-furniture button{pointer-events:auto;cursor:pointer;font:inherit}
+.scene-fridge{position:absolute;left:3.2%;bottom:15%;width:22%;height:72%;border:0;background:none;padding:0;filter:drop-shadow(8px 9px 4px #77411c44);transition:transform .2s;z-index:4}
+.scene-fridge:hover{transform:translateY(-4px)}
+.fridge-top{position:absolute;left:5%;right:5%;top:0;height:12%;background:linear-gradient(#f7ffff,#c6e5eb);border:7px solid #91bac6;border-bottom:4px solid #759da9;border-radius:17px 17px 5px 5px;box-shadow:inset 0 3px #fff}
+.fridge-top:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;background:#9bbec7}
+.fridge-top i{position:absolute;left:18%;right:18%;bottom:4px;height:4px;background:#a6c9d0;border-radius:8px}
+.fridge-body{position:absolute;inset:10% 0 0;background:linear-gradient(90deg,#a9ced7,#f4ffff 12%,#d9eff2 49%,#f9ffff 52%,#c4e0e7);border:8px solid #8eb8c3;border-radius:13px 13px 17px 17px;box-shadow:inset 0 0 0 3px #fff9,inset 0 0 18px #729aa455;}
+.fridge-seam{position:absolute;top:0;bottom:0;left:51%;width:4px;background:#8eb5bf;box-shadow:1px 0 #fff}
+.freezer-line{position:absolute;left:0;right:0;top:31%;height:5px;background:#8eb5bf;box-shadow:0 2px #fff}
+.fridge-handle{position:absolute;width:9px;height:22%;background:linear-gradient(90deg,#719aa7,#e5f8fa,#719aa7);border-radius:8px;top:40%;box-shadow:1px 2px 3px #42616b66}
+.handle-left{right:10%}.handle-right{left:10%}
+.fridge-magnet{position:absolute;left:10%;bottom:8%;font-style:normal;font-size:clamp(17px,2.4vw,30px);filter:drop-shadow(1px 2px #678)}
+.wall-cabinets{position:absolute;left:30%;right:29%;top:8%;height:23%;display:flex;gap:8px;pointer-events:none}
+.wall-cabinets button{pointer-events:auto;position:relative;flex:1;border:7px solid #b67a45;border-radius:8px;background:linear-gradient(90deg,#e9bf83,#f6d8a5 48%,#dca96d);box-shadow:inset 0 0 0 3px #ffe6bd,0 5px #985c34;}
+.wall-cabinets button:after{content:"";position:absolute;left:10%;right:10%;top:53%;height:5px;background:#a66b3c;box-shadow:0 4px #f5d7a5}
+.wall-cabinets button span{position:absolute;right:9%;bottom:7%;font-size:21px}
+.scene-sink{position:absolute;right:29%;top:31%;width:18%;height:24%;border:0;background:linear-gradient(#e6f7f2,#fff);border-radius:13px 13px 8px 8px;box-shadow:0 7px #b77b48, inset 0 0 0 6px #fff;padding:0}
+.scene-sink .tap{position:absolute;top:-18%;left:40%;font-size:clamp(24px,3vw,38px);filter:drop-shadow(0 2px #9b704e)}
+.scene-sink .basin{position:absolute;left:12%;right:12%;bottom:12%;height:42%;border:7px solid #7eafb1;border-radius:5px 5px 18px 18px;background:linear-gradient(#b9e9e4,#78c9c7);box-shadow:inset 0 5px #e5ffff}
+.wall-window{position:absolute;right:4%;top:5%;width:19%;height:23%;border:8px solid #fff1d0;border-radius:8px;background:linear-gradient(#a9e1f5 0 55%,#9bcf77 56%);box-shadow:0 4px #b57b48}
+.wall-window span{position:absolute;right:12%;top:0;font-size:22px}.wall-window i{position:absolute;left:0;right:0;bottom:0;height:4px;background:#fff}
+.scene-microwave{position:absolute;right:5%;top:32%;width:17%;height:21%;border:7px solid #a8aeb6;border-radius:9px;background:linear-gradient(#e9edf0,#c8d0d5);box-shadow:0 6px #8c694b;}
+.scene-microwave i{position:absolute;left:7%;right:27%;top:12%;bottom:12%;border:5px solid #7e8995;border-radius:5px;background:linear-gradient(145deg,#617887,#283f4d)}
+.scene-microwave span{position:absolute;right:7%;top:34%;font-size:25px;color:#687985}
+.countertop{z-index:5;bottom:20%;height:25px;background:linear-gradient(#ffe1a9,#c98b51);border-top:7px solid #fff0c9;border-bottom:5px solid #a86136;box-shadow:0 8px 0 #8c4d2b}
+.counter-appliances{position:absolute;z-index:7;left:27%;right:5%;bottom:24%;height:39%;display:flex;align-items:flex-end;justify-content:space-around;pointer-events:none}
+.counter-appliances button{pointer-events:auto;border:0;background:none;position:relative;filter:drop-shadow(3px 6px 3px #70401f44);transition:transform .18s;}
+.counter-appliances button:hover{transform:translateY(-6px) scale(1.04)}
+.scene-blender{width:19%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.blender-topper{width:57%;height:8%;background:linear-gradient(#e9f5f1,#9ab8b3);border:4px solid #718f8a;border-radius:9px 9px 4px 4px;z-index:2}
+.scene-blender-jar{position:relative;display:block;width:54%;height:63%;border:6px solid #91b9b6;border-top:0;border-radius:9px 9px 18px 18px;background:linear-gradient(90deg,#ffffffc9,#d9f4ed99 45%,#ffffffb8);box-shadow:inset 0 0 13px #557e7b66;overflow:hidden}
+.scene-blender-liquid{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#ffd36d,#f28b3b);transition:height .3s}
+.scene-blade{position:absolute;bottom:6px;left:0;right:0;text-align:center;color:#779b96;font-size:22px;font-style:normal}
+.scene-blender-base{width:78%;height:27%;border:6px solid #8aa8a4;border-radius:13px 13px 18px 18px;background:linear-gradient(90deg,#b8d1ca,#f4fffa 48%,#a7c6bf);display:flex;align-items:center;justify-content:space-evenly;box-shadow:0 7px #66877f}
+.scene-blender-base i{width:13px;height:13px;border-radius:50%;background:#effff9;border:3px solid #72958d;box-shadow:0 1px #56756e}
+.scene-mixer{width:16%;height:62%;display:flex;align-items:center;justify-content:center}
+.scene-mixer span{font-size:clamp(42px,5vw,67px)}.scene-mixer i{position:absolute;bottom:0;width:75%;height:30%;border-radius:8px;background:linear-gradient(#e9b5d5,#b76c9b);border:5px solid #9d5e87}
+.scene-stove{width:18%;height:38%;display:flex;align-items:center;justify-content:space-around;background:linear-gradient(#555d65,#272e35);border:6px solid #c7cbd0!important;border-radius:10px 10px 4px 4px!important;color:#fff}
+.scene-stove i{font-style:normal;color:#ffb23f;font-size:20px}.scene-stove span{position:absolute;top:-45%;font-size:30px}
+.scene-oven{width:17%;height:60%;border:7px solid #b96d49!important;border-radius:9px!important;background:linear-gradient(#e6a078,#8c4935)!important;display:grid;place-items:center}
+.scene-oven:after{content:"";position:absolute;inset:18% 10%;border:5px solid #683b30;background:#332b2a;border-radius:5px}.scene-oven span{position:relative;z-index:1;font-size:30px}
+.scene-juicer{width:12%;height:48%;display:grid;place-items:center}.scene-juicer span{font-size:clamp(35px,4vw,55px)}
+.scene-cutting-board{position:absolute;z-index:8;right:26%;bottom:22%;width:13%;height:13%;border:0;border-radius:12px 12px 5px 5px;background:linear-gradient(135deg,#dca66b,#a96d3d);box-shadow:0 5px #88512e;transform:rotate(-2deg);font-size:clamp(20px,3vw,34px)}
+.scene-cutting-board i{font-style:normal}
+.lower-cabinets{z-index:4;bottom:0;height:20%;background:linear-gradient(#c47b43,#a85e35);border-top:5px solid #f4c27d}
+.lower-cabinets span{height:80%;margin-top:7px;background:linear-gradient(90deg,#c57a42,#e6a35e);border:5px solid #f0c17b;box-shadow:inset 0 0 0 2px #a96035}
+.floor{height:5%;z-index:1}
+.scene-hint{z-index:9;bottom:2%;font-size:11px}
+.kitchen-mascot{z-index:10;right:1%;bottom:2%;font-size:35px}
+/* Geladeira em tamanho de eletrodoméstico: grande e central na interação */
+.fridge-dialog{width:min(1040px,calc(100% - 24px));padding:25px 30px}
+.fridge-open-scene{min-height:500px;gap:26px;padding:25px;}
+.fridge-cabinet{width:min(66vw,650px);height:460px;flex:0 1 650px;perspective:1400px}
+.fridge-interior{inset:0 0 0 10px;padding:22px 18px 18px 35px;border-width:11px}
+.fridge-shelf{height:105px;border-bottom-width:10px}
+.fridge-drawer{height:90px;border-width:7px}
+.food-item{min-width:78px;padding:7px}
+.food-item span{font-size:clamp(34px,4vw,48px)}
+.food-item small{font-size:12px}
+.fridge-door{border-width:10px}
+.fridge-door span{font-size:15px}
+.door-handle{width:10px;height:28%}
+.fridge-side-note{max-width:190px;font-size:15px;padding:16px}
+@media(max-width:760px){
+ .kitchen-scene{height:480px}
+ .scene-fridge{left:1%;width:25%;height:66%;bottom:20%}
+ .wall-cabinets{left:29%;right:3%;height:18%}
+ .scene-sink{right:28%;top:27%;width:22%;height:19%}
+ .scene-microwave{right:4%;top:27%;width:22%;height:18%}
+ .counter-appliances{left:28%;right:2%;height:33%;bottom:24%}
+ .countertop{bottom:20%;height:19px}
+ .scene-cutting-board{right:25%;bottom:21%;width:17%;height:12%}
+ .wall-window{display:none}
+ .fridge-open-scene{flex-direction:column;min-height:0}
+ .fridge-cabinet{width:min(86vw,520px);height:390px;flex-basis:390px}
+ .fridge-side-note{max-width:none}
+}
+@media(max-width:480px){
+ .kitchen-scene{height:390px}
+ .scene-fridge{height:62%;width:26%;bottom:22%}
+ .fridge-body{border-width:5px}
+ .counter-appliances{height:28%;left:28%;right:1%}
+ .scene-sink{top:25%;height:17%}
+ .scene-microwave{top:25%;height:17%}
+ .wall-cabinets{height:15%;top:7%}
+ .scene-cutting-board{font-size:18px}
+ .fridge-dialog{padding:17px 12px}
+ .fridge-cabinet{height:310px;flex-basis:310px}
+ .fridge-interior{padding:12px 8px 8px 16px}
+ .fridge-shelf{height:72px}
+ .fridge-drawer{height:65px}
+ .food-item{min-width:46px;padding:2px}
+ .food-item span{font-size:25px}
+ .food-item small{font-size:9px}
+}
+
+/* ENQUADRAMENTO 16:9 — a experiência inteira funciona como uma tela de jogo */
+html, body {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+body {
+  min-height: 100svh;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #3d291f;
+}
+.app {
+  width: min(100vw, 177.7778vh);
+  height: min(100svh, 56.25vw);
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  margin: 0;
+  border-width: clamp(3px, .45vw, 7px);
+  border-radius: clamp(0px, 1.1vw, 20px);
+  display: flex;
+  flex-direction: column;
+}
+.topbar {
+  flex: 0 0 clamp(44px, 6.1%, 68px);
+  height: auto;
+  min-height: 0;
+  padding-inline: clamp(12px, 2vw, 28px);
+}
+.screen {
+  display: none;
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  overflow: hidden;
+  padding: clamp(10px, 1.6vw, 24px) clamp(12px, 2.2vw, 34px);
+}
+.screen.active {
+  display: flex;
+  flex-direction: column;
+}
+#homeScreen { flex: 1 1 auto; }
+.home-content {
+  width: min(100%, 1180px);
+  min-height: 0;
+  height: 100%;
+}
+.home-copy { padding-block: clamp(12px, 3vh, 35px); }
+.home-mascot { height: min(100%, 430px); }
+.kitchen-screen {
+  gap: clamp(7px, 1.1vh, 14px);
+  padding-block: clamp(9px, 1.35vh, 18px);
+}
+.kitchen-heading {
+  width: 100%;
+  max-width: none;
+  flex: 0 0 auto;
+  margin: 0;
+  min-height: 0;
+}
+.kitchen-heading h2 { font-size: clamp(20px, 2.4vw, 34px); }
+.kitchen-heading p { font-size: clamp(10px, 1vw, 14px); }
+.kitchen-scene {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  min-height: 0;
+  flex: 1 1 0;
+  aspect-ratio: auto;
+  border-radius: clamp(10px, 1.3vw, 20px);
+}
+.inventory {
+  width: 100%;
+  max-width: none;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: clamp(6px, .9vw, 12px) clamp(8px, 1.2vw, 16px);
+}
+.inventory-title { margin-bottom: clamp(3px, .5vh, 7px); }
+.inventory-title > span { font-size: clamp(19px, 2vw, 28px); }
+.ingredient-list { gap: clamp(4px, .6vw, 8px); }
+.ingredient { flex-basis: clamp(54px, 5.4vw, 74px); padding: clamp(3px, .55vw, 7px) 3px 4px; font-size: clamp(19px, 2vw, 25px); }
+.ingredient span { font-size: clamp(8px, .75vw, 10px); }
+.subpage { width: 100%; max-width: 1100px; margin: 0 auto; }
+
+/* Mantém a cena inteira no quadro mesmo em notebooks e janelas menores. */
+@media (max-aspect-ratio: 16/9) {
+  body { background: #3d291f; }
+}
+@media (max-height: 650px) {
+  .topbar { flex-basis: 42px; }
+  .brand { font-size: clamp(13px, 1.3vw, 18px); }
+  .brand span { font-size: 19px; }
+  .score-pill { padding: 4px 9px; font-size: 11px; }
+  .sound-toggle { width: 30px; height: 30px; }
+  .kitchen-heading h2 { margin-top: 2px; }
+  .kitchen-heading .eyebrow { padding: 3px 9px; font-size: 9px; }
+  .inventory-title small { display: none; }
+  .inventory-title { margin-bottom: 2px; }
+}
+@media (max-width: 700px) {
+  .app { border-radius: 0; }
+  .screen { padding-inline: 9px; }
+  .kitchen-heading p { max-width: 70vw; }
+  .back-button { padding: 7px 10px; font-size: 10px; }
+  .inventory-title b { font-size: 11px; }
+}
+
+
+/* ETAPA 7 — seleção clara de ingredientes e cesta real */
+.inventory { min-height: clamp(66px, 9vh, 104px); }
+.inventory-title { margin-bottom: 5px; }
+.inventory-title b span { color:#d96b2c; }
+.ingredient-list { min-height: 34px; align-items:center; }
+.basket-empty { color:#9b7957; font-size:clamp(10px,.9vw,13px); padding:5px 8px; }
+.basket-item { display:flex; align-items:center; gap:6px; padding:4px 10px; min-width:74px; border:2px solid #e9c27c; border-radius:12px; background:#fff8e8; box-shadow:0 2px #dfb66e; color:#80512e; font-size:clamp(10px,.85vw,12px); font-weight:800; }
+.basket-item b { font-size:clamp(19px,1.8vw,25px); }
+.food-item { min-width:clamp(62px,6vw,88px); min-height:88px; padding:6px 5px; background:#fffdf5; border:2px solid #c7dedb; border-radius:12px; box-shadow:0 3px #9dbdb8; cursor:pointer; }
+.food-item span { font-size:clamp(30px,3.4vw,43px); }
+.food-item small { font-size:clamp(10px,.9vw,12px); }
+.food-action { display:block; margin-top:3px; padding:3px 7px; border-radius:7px; background:#ff9b35; color:#fff; font-size:9px; font-style:normal; font-weight:900; letter-spacing:.4px; }
+.food-item:hover:not(:disabled) { background:#fff0c2; transform:translateY(-4px); border-color:#f2ad45; }
+.food-item.picked { opacity:.55; filter:grayscale(.7); transform:none; }
+.food-item.picked .food-action { background:#75a96b; }
+.fridge-side-note { max-width:210px; }
+.fridge-side-note b { color:#d96b2c; }
+.fridge-selection { font-weight:700; }
+#finishFridge { min-width:190px; }
+@media(max-width:760px) { .food-item { min-height:76px; min-width:60px; } .fridge-side-note { font-size:12px; } }
+
+
+/* ETAPA 8 — sem portas decorativas e sem rolagem em nenhuma estação */
+html, body { overflow:hidden !important; }
+.app, .screen { overflow:hidden !important; }
+.ingredient-list { overflow: hidden !important; flex-wrap:wrap; }
+
+/* A geladeira é mostrada aberta diretamente: sem folhas de porta sobre os alimentos. */
+.fridge-dialog {
+  width:min(900px, calc(100vw - 28px));
+  max-width:900px;
+  max-height: min(86vh, 760px);
+  height:auto;
+  overflow:hidden !important;
+  box-sizing:border-box;
+  padding:clamp(12px, 2vw, 22px);
+  display:none;
+  flex-direction:column;
+  gap:clamp(7px, 1.1vh, 12px);
+}
+.fridge-dialog[open] { display:flex; }
+.fridge-dialog .fridge-title { flex:0 0 auto; margin:0; padding-right:34px; }
+.fridge-dialog .fridge-title h2 { margin:0; font-size:clamp(20px, 2.2vw, 28px); }
+.fridge-dialog .fridge-title p { margin:2px 0 0; font-size:clamp(10px, 1vw, 13px); }
+.fridge-open-scene {
+  min-height:0;
+  height:clamp(230px, 49vh, 420px);
+  flex:1 1 auto;
+  width:100%;
+  box-sizing:border-box;
+  padding:clamp(8px, 1.3vw, 15px);
+  display:flex;
+  align-items:stretch;
+  justify-content:center;
+  overflow:hidden;
+  border-style:solid;
+}
+.fridge-cabinet {
+  width:100%;
+  max-width:760px;
+  height:100%;
+  flex:1 1 auto;
+  min-width:0;
+  min-height:0;
+  perspective:none;
+}
+.fridge-interior {
+  inset:0;
+  padding:clamp(8px, 1.3vw, 15px);
+  border-width:clamp(5px, .8vw, 9px);
+  border-radius:15px;
+  display:grid;
+  grid-template-rows: minmax(0,1fr) minmax(0,1.15fr) minmax(0,.95fr);
+  gap:clamp(5px, .8vh, 9px);
+  overflow:hidden;
+}
+.fridge-top-light { display:none; }
+.fridge-shelf, .fridge-drawer {
+  height:auto;
+  min-height:0;
+  border:0;
+  border-radius:10px;
+  background:linear-gradient(#f5ffff,#d9eeee);
+  box-shadow:inset 0 -5px #9ebfc0, 0 3px #faffff;
+  display:flex;
+  align-items:center;
+  justify-content:space-evenly;
+  gap:clamp(4px, .8vw, 10px);
+  padding:clamp(4px, .8vw, 9px);
+  overflow:hidden;
+}
+.fridge-shelf:after { display:none; }
+.food-item {
+  min-width:0;
+  min-height:0;
+  height:100%;
+  flex:1 1 0;
+  max-width:130px;
+  padding:clamp(3px, .6vw, 8px);
+  gap:2px;
+  border:2px solid #c7dedb;
+  border-radius:12px;
+  background:#fffdf5;
+  box-shadow:0 3px #9dbdb8;
+}
+.food-item span { font-size:clamp(24px, 3.5vw, 42px); line-height:1; }
+.food-item small { font-size:clamp(9px, .9vw, 12px); }
+.food-action { font-size:clamp(8px, .7vw, 10px); margin-top:2px; }
+.fridge-selection {
+  flex:0 0 auto;
+  min-height:0;
+  margin:0;
+  font-size:clamp(10px, .9vw, 12px);
+  text-align:center;
+}
+#finishFridge { flex:0 0 auto; align-self:center; min-width:180px; margin:0; }
+.fridge-dialog .dialog-close { z-index:5; }
+.fridge-door, .fridge-side-note { display:none !important; }
+
+/* As demais estações também cabem na tela sem barras internas. */
+.blender-dialog, .station-dialog, .info-dialog {
+  max-height:min(86vh, 760px);
+  overflow:hidden !important;
+  box-sizing:border-box;
+}
+.blender-dialog { display:none; flex-direction:column; gap:clamp(6px, 1vh, 12px); padding:clamp(12px, 2vw, 22px); }
+.blender-dialog[open] { display:flex; }
+.blender-workbench { min-height:0; height:clamp(250px, 48vh, 390px); flex:1 1 auto; padding:clamp(8px, 1.3vw, 16px); gap:clamp(8px, 1.2vw, 16px); overflow:hidden; }
+.blender-machine { transform:scale(.82); transform-origin:center; }
+.blender-instructions { min-height:0; max-height:100%; overflow:hidden; padding:10px; }
+.blender-tray { min-height:0; max-height:clamp(90px, 19vh, 170px); overflow:hidden; }
+.blender-status { margin:0; padding:8px 10px; }
+.blender-controls { flex:0 0 auto; }
+@media (max-height:650px) {
+  .fridge-dialog, .blender-dialog { max-height:88vh; padding:10px; gap:5px; }
+  .fridge-open-scene { height:42vh; }
+  .fridge-title>div p { display:none; }
+  .blender-workbench { height:39vh; }
+  .blender-machine { transform:scale(.68); }
+  .blender-status { display:none; }
+}
+@media (max-width:600px) {
+  .fridge-open-scene { height:48vh; }
+  .food-item span { font-size:clamp(20px, 6vw, 32px); }
+  .food-item small { font-size:9px; }
+  .food-action { padding:2px 4px; }
+  .blender-workbench { grid-template-columns: .8fr 1.2fr; }
+  .blender-machine { transform:scale(.68); }
+  .blender-instructions>b { font-size:13px; }
+  .blender-instructions p { font-size:10px; }
+  .blender-food { min-width:45px; padding:4px; }
+  .blender-food span { font-size:22px; }
+}
+
+
+/* CORREÇÃO ETAPA 9 — remover os painéis/portas inferiores que apareciam na captura.
+   A faixa inferior agora é apenas o acabamento da cozinha, sem folhas de porta. */
+.lower-cabinets { display: none !important; }
+.kitchen-scene .floor { z-index: 2; height: 8%; }
+
+
+/* ETAPA 10 — bancada física, sem cesta e sem faixa de madeira */
+.tomato { display:none !important; }
+.chef-portrait {
+  display:block;
+  width:min(100%, 440px);
+  height:100%;
+  max-height:100%;
+  object-fit:contain;
+  filter:drop-shadow(0 12px 10px #7d452e44);
+  animation:bob 2.8s ease-in-out infinite;
+}
+.kitchen-mascot {
+  width:clamp(58px, 7vw, 94px);
+  height:clamp(76px, 10vw, 124px);
+  right:1%; bottom:2%;
+  display:flex; align-items:flex-end; justify-content:center;
+  font-size:0; filter:drop-shadow(0 4px 3px #6f402e44);
+}
+.kitchen-mascot img { width:100%; height:100%; object-fit:contain; object-position:bottom; }
+.kitchen-mascot span { right:72%; top:0; font-size:clamp(8px,.75vw,10px); }
+/* A antiga ripa horizontal de madeira escondia a leitura dos eletrodomésticos. */
+.kitchen-scene > .countertop { display:none !important; }
+.kitchen-scene { background:linear-gradient(#ffdfa7 0 75%, #e9c58d 75% 100%); }
+.kitchen-scene .floor { height:7%; background:linear-gradient(#e9c58d,#d9ad70); }
+.workbench {
+  flex:0 0 clamp(92px, 16vh, 138px);
+  width:100%; min-height:0; display:flex; flex-direction:column;
+  gap:5px; padding:clamp(5px,.8vh,9px) clamp(8px,1vw,14px);
+  border:2px solid #d6b98a; border-radius:14px;
+  background:linear-gradient(180deg,#f9f2df,#e9ddc5);
+  box-shadow:inset 0 2px #fff, 0 3px #c4a477;
+  overflow:hidden;
+}
+.workbench-label { flex:0 0 auto; display:flex; align-items:center; gap:9px; min-height:22px; color:#795334; }
+.workbench-label>span:first-child { font-size:clamp(18px,2vw,26px); }
+.workbench-label b { display:block; font-size:clamp(10px,.95vw,13px); letter-spacing:.5px; }
+.workbench-label small { display:block; font-size:clamp(8px,.78vw,10px); color:#987653; }
+.workbench-count { margin-left:auto; font-size:clamp(8px,.8vw,10px); font-weight:800; color:#9b7048; white-space:nowrap; }
+.workbench-surface {
+  flex:1 1 auto; min-height:0; position:relative; display:flex; align-items:center;
+  padding:4px 12px; border:2px solid #d5c7a8; border-radius:9px;
+  background:repeating-linear-gradient(0deg,#fdfbf3 0 18px,#f4efe2 19px 21px);
+  box-shadow:inset 0 3px 8px #9c805022, 0 2px #c5b18b;
+  transition:box-shadow .15s,border-color .15s;
+}
+.workbench-surface:before { content:""; position:absolute; left:0;right:0;top:0;height:4px;background:#fff;opacity:.8;border-radius:8px; }
+.workbench-surface:has(.ready) { border-color:#75b66c; }
+.workbench-items { width:100%; height:100%; display:flex; align-items:center; gap:clamp(6px,.8vw,12px); overflow:hidden; }
+.workbench-empty { color:#9d896a; font-size:clamp(9px,.85vw,12px); font-weight:600; padding:0 8px; }
+.workbench-food {
+  flex:0 0 auto; min-width:clamp(50px,5.2vw,72px); height:calc(100% - 4px);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  border:1px solid #e3d4b4; border-radius:9px; background:#fffefa;
+  box-shadow:0 2px 3px #725c3a22; color:#795334; padding:2px 5px;
+}
+.workbench-food b { font-size:clamp(23px,2.7vw,36px); line-height:1; }
+.workbench-food small { font-size:clamp(8px,.75vw,10px); font-weight:800; }
+.workbench-food:hover { transform:translateY(-3px); border-color:#e9ae51; }
+.workbench-drop-hint {
+  display:none; position:absolute; right:10px; top:50%; transform:translateY(-50%);
+  padding:5px 9px; border:2px dashed #78ad65; border-radius:8px;
+  background:#f4ffe9; color:#588748; font-size:10px; font-weight:900; pointer-events:none;
+}
+.workbench-drop-hint.ready { display:block; }
+.held-food-ghost {
+  position:fixed; z-index:2000; transform:translate(-50%,-70%);
+  display:flex; flex-direction:column; align-items:center; gap:1px;
+  pointer-events:none; filter:drop-shadow(0 5px 3px #50351c55); animation:held-bob .55s ease-in-out infinite alternate;
+}
+.held-food-ghost b { font-size:clamp(36px,4vw,54px); line-height:1; }
+.held-food-ghost small { padding:2px 6px; border-radius:6px; background:#fff9e9; color:#80512e; font-size:10px; font-weight:900; }
+@keyframes held-bob { from{margin-top:0} to{margin-top:-5px} }
+@media(max-height:650px) {
+  .workbench { flex-basis:clamp(78px,15vh,100px); }
+  .workbench-label small { display:none; }
+  .kitchen-mascot { width:54px;height:72px; }
+}
+@media(max-width:700px) {
+  .workbench { flex-basis:clamp(88px,17vh,120px); }
+  .workbench-label small { max-width:60vw; }
+  .workbench-food { min-width:48px; }
+}
+
+/* ETAPA 11 — bancada de madeira integrada ao cenário, sem painel separado */
+.sound-toggle {
+  display:grid !important; place-items:center !important; padding:0 !important;
+  line-height:1 !important; font-family:Arial,sans-serif !important; font-size:24px !important;
+  font-weight:700; transform:none !important; rotate:0deg !important;
+}
+.sound-toggle:hover,.sound-toggle:active { transform:none !important; }
+.home-decor.decor-a { left:4%; bottom:8%; }
+.fridge-magnet { display:none !important; }
+.wall-cabinets button span { display:none !important; }
+.scene-juicer { display:none !important; }
+.wall-window {
+  display:block !important; right:4%; top:4%; width:22%; height:26%;
+  overflow:hidden; border:8px solid #fff5dc; border-radius:12px;
+  background:#8edff2 url('../assets/window-landscape.png') center center / cover no-repeat;
+  box-shadow:0 5px 0 #b77b48, inset 0 0 0 2px #fff;
+}
+.wall-window:before { content:""; position:absolute; inset:0; border:3px solid #ffffff88; pointer-events:none; }
+.wall-window span,.wall-window i { display:none !important; }
+/* A pia agora nasce da bancada: cuba baixa e torneira alta, visível na frente da parede. */
+.scene-sink {
+  z-index:11; right:2.5%; bottom:7%; top:auto; width:18%; height:19%;
+  border:0; border-radius:7px 7px 13px 13px; padding:0;
+  background:linear-gradient(180deg,#fff9e9 0 18%,#d6b07b 18% 100%);
+  box-shadow:0 5px 0 #9a6339, inset 0 3px #fff;
+}
+.scene-sink .tap {
+  position:absolute; left:39%; top:-67%; width:27%; height:78%;
+  font-size:0; filter:none;
+}
+.scene-sink .tap:before {
+  content:""; position:absolute; left:34%; top:0; width:30%; height:74%;
+  border:7px solid #a8c9cc; border-bottom:0; border-radius:18px 18px 0 0;
+  background:linear-gradient(90deg,#72999f,#e9ffff 48%,#82aeb3);
+}
+.scene-sink .tap:after {
+  content:""; position:absolute; right:-12%; top:56%; width:58%; height:19%;
+  border:6px solid #9bbfc2; border-left:0; border-radius:0 14px 14px 0;
+  background:linear-gradient(#f4ffff,#8db8bd);
+}
+.scene-sink .basin {
+  left:12%; right:12%; bottom:10%; height:29%; border:5px solid #7eafb1;
+  border-radius:5px 5px 14px 14px; background:linear-gradient(#bcece7,#76c8c4);
+  box-shadow:inset 0 4px #efffff;
+}
+/* Madeira contínua: a área de ingredientes é a própria superfície da bancada. */
+.kitchen-scene > .countertop {
+  display:block !important; position:absolute; z-index:8; left:0; right:0;
+  bottom:7%; height:19%; border:0; border-radius:5px 5px 0 0;
+  background:linear-gradient(180deg,#f5d39a 0%,#dba66a 13%,#c98a4f 16%,#b97842 100%);
+  border-top:8px solid #ffe7b5; border-bottom:0;
+  box-shadow:inset 0 4px 0 #fff4d2, 0 -5px 0 #a96a3b;
+}
+.countertop:before {
+  content:""; position:absolute; left:0; right:0; top:14%; height:5px;
+  background:linear-gradient(90deg,#f7dba9,#fff0ce,#e4b87e); opacity:.9;
+}
+.countertop-work-area {
+  position:absolute; left:2%; right:21%; top:4%; bottom:31%;
+  display:flex; align-items:center; padding:0 12px;
+  border-radius:8px; background:linear-gradient(180deg,#f6d8a5,#e8bd80 35%,#d8a368);
+  box-shadow:inset 0 3px 5px #9b602c44, 0 2px 0 #fff0ca;
+  cursor:pointer; transition:filter .15s, box-shadow .15s;
+}
+.countertop-work-area:hover { filter:brightness(1.04); }
+.countertop-food-items {
+  display:flex; align-items:center; gap:clamp(9px,1.5vw,20px);
+  width:100%; height:100%; overflow:hidden;
+}
+.workbench-empty {
+  color:#8c5b32; font-size:clamp(9px,.9vw,12px); font-weight:700;
+  text-shadow:0 1px #fff2d4; padding-left:6px;
+}
+.workbench-food {
+  appearance:none; flex:0 0 auto; min-width:0; height:100%; padding:0 4px;
+  display:flex; flex-direction:column; justify-content:center; align-items:center; gap:0;
+  border:0; border-radius:0; background:transparent; box-shadow:none;
+  color:#694326; cursor:grab; text-shadow:0 1px 1px #fff5df;
+}
+.workbench-food b { font-size:clamp(27px,3.2vw,43px); line-height:1.05; filter:drop-shadow(0 3px 2px #70451e55); }
+.workbench-food small { font-size:clamp(8px,.75vw,10px); font-weight:900; }
+.workbench-food:hover { transform:translateY(-5px) scale(1.05); background:transparent; border:0; }
+.workbench-drop-hint {
+  display:none; position:absolute; right:8px; top:50%; transform:translateY(-50%);
+  padding:5px 8px; border:2px dashed #6e9d53; border-radius:7px;
+  background:#f7ffe8; color:#557d3f; font-size:9px; font-weight:900; pointer-events:none;
+}
+.workbench-drop-hint.ready { display:block; }
+.counter-front {
+  position:absolute; left:0; right:0; bottom:0; height:27%;
+  display:flex; align-items:center; justify-content:space-between; padding:0 3%;
+  background:linear-gradient(180deg,#bd7b43,#a86637); border-top:3px solid #f3d09a;
+  color:#fbe2b5; font-size:clamp(8px,.8vw,11px); font-weight:900; letter-spacing:1px;
+}
+.counter-front small { font-size:clamp(8px,.75vw,10px); letter-spacing:0; }
+.counter-appliances { z-index:7; bottom:25%; }
+.scene-cutting-board { z-index:9; bottom:25%; }
+.kitchen-mascot { z-index:12; }
+.kitchen-mascot span { right:72%; top:-4px; white-space:nowrap; }
+/* A bancada não é uma seção abaixo da cena: não há scroll interno nem segunda faixa. */
+.kitchen-screen { overflow:visible; }
+.kitchen-screen .workbench { display:none !important; }
+@media(max-width:760px) {
+  .kitchen-scene { height:480px; }
+  .countertop { bottom:6% !important; height:21% !important; }
+  .countertop-work-area { right:22%; padding:0 5px; }
+  .scene-sink { right:1.5%; width:19%; bottom:6%; }
+  .scene-sink .tap { top:-62%; }
+  .wall-window { display:block !important; width:20%; height:21%; right:3%; }
+}
+@media(max-width:480px) {
+  .kitchen-scene { height:390px; }
+  .countertop { bottom:6% !important; height:23% !important; }
+  .countertop-work-area { right:23%; bottom:32%; }
+  .countertop-food-items { gap:5px; }
+  .workbench-food b { font-size:25px; }
+  .workbench-food small { font-size:7px; }
+  .scene-sink { width:20%; height:19%; right:1%; bottom:6%; }
+  .scene-sink .tap { top:-57%; }
+  .wall-window { display:block !important; width:19%; height:18%; }
+  .counter-front { font-size:7px; }
+}
+
+
+/* MASTER NUTRI — Etapa 12: estações alinhadas, interações completas e sem cortes */
+:root { --mn-wood:#bd7a43; --mn-wood-light:#e8b978; }
+.brand { letter-spacing:.7px; }
+.counter-front span { font-size:clamp(9px,.9vw,12px); letter-spacing:1.2px; }
+
+/* Bancada: superfície ampla e ícones inteiros, sem recortar frutas/legumes. */
+.countertop-work-area { left:1.5% !important; right:1.5% !important; overflow:visible !important; }
+.countertop-food-items {
+  overflow:visible !important;
+  flex-wrap:wrap;
+  align-content:center;
+  justify-content:flex-start;
+  padding:5px 8px;
+  gap:clamp(8px,1.35vw,18px);
+}
+.workbench-food {
+  min-width:clamp(48px,5.4vw,76px) !important;
+  height:auto !important;
+  min-height:calc(100% - 6px);
+  overflow:visible !important;
+  padding:2px 5px 4px !important;
+}
+.workbench-food b {
+  font-size:clamp(30px,3.5vw,48px) !important;
+  line-height:1.15 !important;
+  display:block;
+  overflow:visible;
+}
+.workbench-food small { font-size:clamp(8px,.78vw,11px) !important; }
+
+/* Geladeira: freezer superior separado + prateleiras refrigeradas. */
+.fridge-interior {
+  grid-template-rows:minmax(0,.68fr) minmax(0,1fr) minmax(0,1.15fr) minmax(0,.9fr) !important;
+}
+.fridge-freezer-compartment {
+  min-height:0;
+  display:flex;
+  align-items:center;
+  justify-content:space-evenly;
+  gap:8px;
+  padding:5px 9px;
+  border:2px solid #a9cbd4;
+  border-radius:9px;
+  background:linear-gradient(180deg,#e7f7ff,#c8e7f1);
+  box-shadow:inset 0 -4px #a4cbd8;
+}
+.fridge-freezer-compartment>b {
+  color:#56899b;
+  font-size:clamp(9px,.8vw,12px);
+  letter-spacing:.5px;
+  white-space:nowrap;
+}
+.fridge-freezer-compartment .food-item {
+  height:100%;
+  max-width:110px;
+  min-width:0;
+  padding:2px 5px;
+}
+.fridge-freezer-compartment .food-item span { font-size:clamp(20px,2.4vw,30px); }
+.fridge-freezer-compartment .food-item small { font-size:clamp(8px,.7vw,10px); }
+
+/* Despensa com portas que abrem e mantimentos visíveis nas prateleiras. */
+.pantry-dialog,.microwave-dialog {
+  width:min(780px,calc(100vw - 28px));
+  max-width:780px;
+  max-height:min(86vh,740px);
+  box-sizing:border-box;
+  padding:clamp(14px,2vw,24px);
+  border:6px solid #fff0c5;
+  border-radius:24px;
+  background:#fffaf0;
+  color:#633a25;
+  box-shadow:0 10px #b84e27;
+  overflow:hidden !important;
+}
+.pantry-dialog[open],.microwave-dialog[open] { display:flex; flex-direction:column; gap:12px; }
+.pantry-cupboard {
+  position:relative;
+  flex:1 1 auto;
+  min-height:220px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-around;
+  gap:12px;
+  padding:20px;
+  border:10px solid #b97942;
+  border-radius:12px;
+  background:linear-gradient(90deg,#d49a5c,#f3d19a 50%,#d49a5c);
+  box-shadow:inset 0 0 0 4px #f6d7a6,inset 0 0 16px #71431f44;
+  perspective:900px;
+}
+.pantry-cupboard:before,.pantry-cupboard:after {
+  content:"";
+  position:absolute;
+  z-index:2;
+  top:0;bottom:0;width:50%;
+  background:linear-gradient(100deg,#d59b60,#efc98d 45%,#c98a4d);
+  border:3px solid #a96839;
+  box-shadow:inset 0 0 0 5px #f6d8a7,0 2px 5px #74451f44;
+  transition:transform .55s cubic-bezier(.2,.8,.2,1);
+  pointer-events:none;
+}
+.pantry-cupboard:before { left:0;transform-origin:left center; }
+.pantry-cupboard:after { right:0;transform-origin:right center; }
+.pantry-dialog.opening .pantry-cupboard:before { transform:rotateY(-105deg); }
+.pantry-dialog.opening .pantry-cupboard:after { transform:rotateY(105deg); }
+.pantry-shelf {
+  position:relative;
+  z-index:1;
+  min-height:0;
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:space-evenly;
+  gap:8px;
+  padding:8px;
+  border-bottom:8px solid #9e6035;
+  background:linear-gradient(#f7e4c1,#e8bd80);
+}
+.pantry-food { min-width:75px; max-width:120px; height:100%; }
+.pantry-food span { font-size:clamp(27px,3.2vw,40px); }
+
+/* Liquidificador e lista de ingredientes alinhados pelo centro do painel. */
+.blender-dialog { width:min(900px,calc(100vw - 28px)); }
+.blender-workbench {
+  display:grid;
+  grid-template-columns:minmax(220px,.9fr) minmax(280px,1.1fr);
+  align-items:center !important;
+  justify-items:center;
+  justify-content:center;
+  height:clamp(260px,49vh,410px);
+  min-height:0;
+}
+.blender-machine {
+  align-self:center !important;
+  justify-self:center !important;
+  transform:scale(.9) !important;
+  transform-origin:center center !important;
+  margin:0 !important;
+}
+.blender-instructions {
+  align-self:center !important;
+  justify-self:stretch;
+  width:100%;
+  max-height:90%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.blender-tray { display:flex; flex-wrap:wrap; align-content:center; }
+.smoothie {
+  display:block;
+  width:100%;
+  height:100%;
+  border-radius:0 0 20px 20px;
+  background:var(--smoothie-color,#d9a34a);
+  box-shadow:inset 0 7px 8px #ffffff55;
+  animation:smoothie-settle .45s ease-out;
+}
+@keyframes smoothie-settle { from{transform:scaleY(.45);transform-origin:bottom} to{transform:scaleY(1);transform-origin:bottom} }
+
+/* Forno com porta de vidro, puxador e painel; sem chama/emoji. */
+.scene-oven {
+  position:relative !important;
+  display:block !important;
+  border:5px solid #bd7750 !important;
+  border-radius:9px 9px 5px 5px !important;
+  background:linear-gradient(#e8b18c 0 17%,#8e5540 17% 100%) !important;
+  box-shadow:inset 0 3px #ffe2bc,0 5px #75432f !important;
+}
+.scene-oven .oven-window {
+  position:absolute;
+  left:10%;right:10%;top:25%;bottom:14%;
+  border:5px solid #c77f55;
+  border-radius:5px;
+  background:linear-gradient(145deg,#52636a,#1d3037 70%);
+  box-shadow:inset 0 0 0 2px #e6b58b,inset 0 0 18px #101c22;
+}
+.scene-oven .oven-handle {
+  position:absolute;left:23%;right:23%;top:19%;height:6px;
+  border-radius:8px;background:linear-gradient(#fff0d6,#a86c48);
+  box-shadow:0 2px #75432f;
+}
+.scene-oven .oven-knob {
+  position:absolute;right:8%;top:5%;width:8px;height:8px;
+  border-radius:50%;background:#f8e4c6;border:2px solid #8d5941;
+}
+
+/* Micro-ondas funcional: prato giratório e pote com todos os alimentos. */
+.microwave-scene {
+  flex:1 1 auto;
+  min-height:190px;
+  display:grid;
+  grid-template-columns:minmax(0,1.5fr) minmax(150px,.8fr);
+  align-items:center;
+  gap:16px;
+  padding:16px;
+  border-radius:15px;
+  background:linear-gradient(135deg,#d9e3e8,#aebbc3);
+  border:5px solid #8c9ba4;
+  box-shadow:inset 0 0 0 3px #f7ffff;
+}
+.microwave-cavity {
+  position:relative;
+  height:100%;
+  min-height:175px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  border:8px solid #56636b;
+  border-radius:12px;
+  background:radial-gradient(ellipse at center,#52636b,#1b2c34 78%);
+  box-shadow:inset 0 0 22px #0a171d;
+}
+.microwave-platter {
+  position:absolute;
+  width:72%;height:28%;
+  bottom:10%;
+  border-radius:50%;
+  border:5px solid #b8c9cb;
+  background:radial-gradient(ellipse,#e9f4ed 0 58%,#9bafb4 60% 68%,#53656b 70%);
+  box-shadow:0 5px 8px #07171d99;
+}
+.microwave-bowl {
+  position:absolute;
+  z-index:2;
+  bottom:20%;
+  width:42%;height:34%;
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px;
+  border:5px solid #e7e5d9;
+  border-top:3px solid #fff;
+  border-radius:10px 10px 42% 42%;
+  background:linear-gradient(#fffdf1,#c8d5d0);
+  box-shadow:0 6px 9px #06141b88;
+}
+.microwave-food {
+  max-width:95%;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+  font-size:clamp(18px,2.4vw,30px);line-height:1;
+}
+.microwave-controls-panel {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  padding:12px;border-radius:10px;background:#dbe2e4;
+}
+.microwave-display {
+  width:100%;padding:10px 5px;text-align:center;border:3px solid #667a7b;
+  border-radius:6px;background:#182d2b;color:#a6f4bd;
+  font:700 clamp(22px,2.4vw,32px)/1 monospace;letter-spacing:3px;
+}
+.microwave-controls-panel p { margin:0;text-align:center;font-size:clamp(10px,.9vw,12px);color:#53646a; }
+.microwave-controls-panel .primary-button { width:100%; }
+.microwave-food-list { flex:0 0 auto;text-align:center;font-size:12px;color:#8b684a;font-weight:700; }
+.microwave-scene.heating .microwave-platter { animation:microwave-spin 1.2s linear infinite; }
+.microwave-scene.heating .microwave-bowl { animation:microwave-spin 1.2s linear infinite; }
+.microwave-scene.heating .microwave-cavity:after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle,#d4f8ff22,transparent 60%);
+  animation:microwave-glow .5s ease-in-out infinite alternate;
+}
+@keyframes microwave-spin { to{transform:rotate(360deg)} }
+@keyframes microwave-glow { from{opacity:.2} to{opacity:1} }
+
+@media(max-width:650px) {
+  .blender-workbench { grid-template-columns:minmax(120px,.8fr) minmax(150px,1.2fr); }
+  .blender-machine { transform:scale(.72) !important; }
+  .microwave-scene { grid-template-columns:1fr; gap:8px; }
+  .microwave-cavity { min-height:130px; }
+  .microwave-controls-panel { flex-direction:row; flex-wrap:wrap; }
+  .microwave-controls-panel p { flex:1 1 100%; }
+  .pantry-cupboard { padding:8px; }
+  .pantry-food { min-width:48px; }
+}
+
+
+/* Etapa 12 — acabamento das portas e ilustrações de mantimentos */
+.fridge-cabinet { overflow:visible; }
+.fridge-cabinet .fridge-door {
+  z-index:5;
+  top:0;bottom:0;
+  width:51%;
+  background:linear-gradient(100deg,#f3fcfc 0%,#d9eef0 48%,#a9cbd2 100%);
+  border:7px solid #82aeb8;
+  border-radius:10px;
+  box-shadow:inset 0 0 0 3px #ffffffaa,0 5px 10px #557e8444;
+  backface-visibility:hidden;
+  transition:transform .55s cubic-bezier(.2,.8,.2,1);
+}
+.fridge-cabinet .fridge-door.left-door { left:0;transform-origin:left center;transform:rotateY(0deg); }
+.fridge-cabinet .fridge-door.right-door { right:0;transform-origin:right center;transform:rotateY(0deg); }
+.fridge-dialog.is-open .fridge-cabinet .left-door { transform:rotateY(-105deg); }
+.fridge-dialog.is-open .fridge-cabinet .right-door { transform:rotateY(105deg); }
+.fridge-cabinet .fridge-door .door-handle {
+  position:absolute;top:36%;width:7px;height:55px;
+  background:linear-gradient(90deg,#6f9ba6,#d7f0ef);
+  border-radius:9px;box-shadow:1px 1px 2px #476c75;
+}
+.fridge-cabinet .left-door .door-handle { right:10px; }
+.fridge-cabinet .right-door .door-handle { left:10px; }
+.pantry-food span svg {
+  display:block;
+  width:clamp(34px,3.2vw,43px);
+  height:clamp(34px,3.2vw,43px);
+  filter:drop-shadow(0 2px 1px #71502a33);
+}
+.pantry-food { min-width:75px; }
+.microwave-scene .microwave-platter {
+  transform-origin:50% 50%;
+  will-change:transform;
+  background:
+    radial-gradient(ellipse,#e9f4ed 0 55%,#b8c9cb 57% 61%,#9bafb4 63% 68%,#53656b 70%),
+    linear-gradient(90deg,transparent 48%,#ffffff88 50%,transparent 52%);
+}
+.microwave-scene.heating .microwave-platter {
+  animation:microwave-horizontal-spin 1.2s linear infinite;
+}
+.microwave-scene.heating .microwave-bowl {
+  animation:none !important;
+  transform:none !important;
+}
+@keyframes microwave-horizontal-spin {
+  from { transform:rotateZ(0deg); }
+  to { transform:rotateZ(360deg); }
+}
+.microwave-food:empty { display:none; }
+
+/* Integração visual dos eletrodomésticos e da pia ao cenário */
+.scene-oven:after { content:none !important; display:none !important; }
+.scene-sink {
+  z-index:6;
+  right:28%;
+  top:55%;
+  width:18%;
+  height:21%;
+  border-radius:14px 14px 8px 8px;
+  box-shadow:0 7px #a96d43,inset 0 0 0 5px #fff8e9;
+}
+.scene-sink .tap {
+  top:-28%;
+  left:42%;
+  z-index:2;
+}
+.scene-sink .basin {
+  left:10%;right:10%;bottom:8%;height:57%;
+  border-width:5px;
+  border-radius:5px 5px 15px 15px;
+}
+
+/* ETAPA 13 — geladeira organizada, freezer amplo e portas efetivamente animadas */
+.fridge-dialog { overflow:hidden; max-height:92vh; }
+.fridge-open-scene { height:clamp(300px,52vh,470px); min-height:300px; }
+.fridge-cabinet { max-width:760px; width:min(100%,760px); perspective:1200px; }
+.fridge-interior {
+  display:grid !important;
+  grid-template-rows: minmax(82px,1.05fr) minmax(72px,.95fr) minmax(72px,.95fr) minmax(62px,.8fr) !important;
+  gap:7px !important; padding:12px 14px !important; overflow:hidden;
+}
+.fridge-freezer-compartment {
+  position:relative; min-height:0; display:flex; align-items:center; justify-content:space-evenly;
+  gap:10px; padding:7px 12px 9px 88px; border:4px solid #a9cbd2; border-radius:10px;
+  background:linear-gradient(180deg,#e9fbff,#b9e0eb); box-shadow:inset 0 0 10px #5e9da533,0 3px #83b3bd;
+}
+.fridge-freezer-compartment>b { position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:clamp(9px,.9vw,12px);color:#52818c;white-space:nowrap; }
+.fridge-shelf,.fridge-drawer { min-width:0; }
+.fridge-shelf .food-item,.fridge-drawer .food-item,.fridge-freezer-compartment .food-item {
+  min-width:0; width:0; max-width:none; flex:1 1 0; height:100%; min-height:0; padding:3px 2px;
+  display:flex; align-items:center; justify-content:center; gap:1px; overflow:hidden;
+}
+.fridge-shelf .food-item span,.fridge-drawer .food-item span,.fridge-freezer-compartment .food-item span {
+  display:block; font-size:clamp(22px,2.65vw,34px); line-height:1.05; max-height:40px;
+}
+.fridge-shelf .food-item small,.fridge-drawer .food-item small,.fridge-freezer-compartment .food-item small {font-size:clamp(8px,.78vw,10px);line-height:1.05;white-space:nowrap;}
+.fridge-shelf .food-action,.fridge-drawer .food-action,.fridge-freezer-compartment .food-action {font-size:8px;padding:2px 5px;margin:0;line-height:1;}
+.fridge-door { display:flex !important; }
+.fridge-cabinet .fridge-door { width:50%;z-index:8; }
+.fridge-cabinet .fridge-door.left-door {left:0;transform-origin:left center;transform:rotateY(0deg);}
+.fridge-cabinet .fridge-door.right-door {right:0;transform-origin:right center;transform:rotateY(0deg);}
+.fridge-dialog.is-open .fridge-cabinet .left-door {transform:rotateY(-108deg);}
+.fridge-dialog.is-open .fridge-cabinet .right-door {transform:rotateY(108deg);}
+.fridge-door .door-handle {width:8px;height:64px;}
+@media(max-width:650px){
+ .fridge-open-scene{height:46vh;min-height:250px;padding:5px;}
+ .fridge-interior{padding:7px!important;grid-template-rows:minmax(65px,1fr) repeat(2,minmax(55px,.9fr)) minmax(48px,.75fr)!important;gap:4px!important;}
+ .fridge-freezer-compartment{padding-left:65px;gap:3px;}
+ .fridge-freezer-compartment>b{font-size:8px;left:5px;}
+ .fridge-shelf .food-item span,.fridge-drawer .food-item span,.fridge-freezer-compartment .food-item span{font-size:clamp(18px,5vw,27px);}
+}
+
+/* Prato visto de cima: círculo horizontal. O pote fica imóvel no centro. */
+.microwave-cavity { perspective:none; }
+.microwave-platter {
+  width:min(42%,190px); height:auto; aspect-ratio:1/1; left:50%; top:50%; bottom:auto;
+  transform:translate(-50%,-50%); border-radius:50%; z-index:1;
+  border:6px solid #b8c9cb;
+  background:radial-gradient(circle,#f4fffa 0 48%,#b7d1d0 50% 56%,#718a90 58% 64%,#d9eeee 66% 72%,#667c83 74%);
+  box-shadow:0 5px 8px #07171d99,inset 0 0 0 3px #ffffffaa;
+}
+.microwave-bowl {left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);z-index:2;width:34%;height:30%;}
+.microwave-scene.heating .microwave-platter {animation:turntable-topdown 1.35s linear infinite;}
+.microwave-scene.heating .microwave-bowl {animation:none!important;transform:translate(-50%,-50%)!important;}
+@keyframes turntable-topdown {
+ from {transform:translate(-50%,-50%) rotate(0deg)}
+ to {transform:translate(-50%,-50%) rotate(360deg)}
+}
+
+/* A pia ocupa o espaço liberado pelo forno, alinhada no mesmo eixo da bancada. */
+.scene-oven {display:none!important;}
+.scene-sink {
+  right:3.5%!important; left:auto!important; top:48%!important; bottom:auto!important;
+  width:19%!important; height:23%!important; z-index:7!important;
+  transform:none!important; border-radius:12px 12px 7px 7px!important;
+}
+.scene-sink .tap {top:-62%!important;left:36%!important;width:30%!important;height:75%!important;}
+.scene-sink .basin {left:9%!important;right:9%!important;bottom:8%!important;height:43%!important;}
+.counter-appliances {right:23%!important;width:54%!important;}
+.scene-cutting-board {right:24%!important;z-index:9!important;}
+
+/* Liquidificador: servir a vitamina pronta em um recipiente e colocá-lo na bancada. */
+.blender-serve,.mixer-serve {display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;padding:8px 10px;border:2px solid #e7bd70;border-radius:12px;background:#fff5d9;font-weight:800;color:#81532f;}
+.blender-serve[hidden],.mixer-serve[hidden]{display:none!important;}
+.blender-serve .soft-button,.mixer-serve .soft-button{padding:7px 12px;}
+.blender-controls {display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.blender-dialog {overflow:hidden;}
+
+/* Batedeira manual: o usuário bate a mistura desenhando círculos com o mouse. */
+.mixer-dialog {width:min(850px,calc(100% - 24px));}
+.mixer-work-area {display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;min-height:300px;padding:18px;border:3px dashed #e6b45c;border-radius:18px;background:linear-gradient(#ffedc4,#f5d49d);}
+.mixing-bowl {position:relative;width:min(100%,300px);aspect-ratio:1.2/1;margin:auto;border:10px solid #b7c7c4;border-top:5px solid #f9ffff;border-radius:18% 18% 48% 48%;background:linear-gradient(145deg,#fffdf1,#d9e7df);box-shadow:inset 0 -16px 22px #769b9633,0 8px #789a94;overflow:hidden;touch-action:none;cursor:crosshair;}
+.mixing-bowl:after {content:"";position:absolute;left:5%;right:5%;top:13%;height:10px;border-radius:50%;border-top:5px solid #fff;pointer-events:none;}
+.mixing-mixture {position:absolute;left:5%;right:5%;bottom:4%;height:0;border-radius:0 0 48% 48%;background:#e8d4a0;opacity:.88;transition:height .3s,background .3s;}
+.mixing-whisk {position:absolute;z-index:2;left:50%;top:44%;transform:translate(-50%,-50%);font-size:clamp(42px,5vw,65px);color:#879c99;text-shadow:0 2px #fff;pointer-events:none;}
+.mixing-whisk.whisk-spin {animation:whisk-turn .35s linear infinite;}
+@keyframes whisk-turn {to{transform:translate(-50%,-50%) rotate(360deg)}}
+.mixer-side {display:flex;flex-direction:column;gap:10px;min-width:0;padding:12px;background:#fff9e9;border:2px solid #eac47a;border-radius:14px;}
+.mixer-side p {margin:0;color:#805a3c;font-size:13px;}
+.mix-progress {height:14px;border-radius:99px;background:#e5d7b7;overflow:hidden;border:2px solid #d0ad6b;}
+.mix-progress i {display:block;width:0;height:100%;background:linear-gradient(90deg,#9acb72,#4cae80);transition:width .2s;}
+@media(max-width:650px){.mixer-work-area{grid-template-columns:1fr;gap:10px;padding:10px}.mixing-bowl{width:min(70vw,240px)}.mixer-side{gap:6px}}
+.scene-sink {top:58%!important;z-index:10!important;width:18%!important;height:24%!important;right:3.5%!important;}
+.scene-sink .tap {top:-62%!important;}
+/* Batedeira ilustrada como eletrodoméstico, sem emoji solto. */
+.scene-mixer {width:16%!important;height:68%!important;display:flex!important;flex-direction:column;align-items:center;justify-content:flex-end!important;gap:0;}
+.scene-mixer .mixer-head {position:relative;display:block;width:72%;height:54%;border:5px solid #9b6b8d;border-radius:48% 48% 16% 16%;background:linear-gradient(110deg,#fff0fa,#e6b8d8 50%,#b875a0);box-shadow:inset 0 4px #fff9,0 3px #875273;z-index:2;}
+.scene-mixer .mixer-head:before {content:"";position:absolute;left:22%;right:22%;top:18%;height:9px;border-radius:8px;background:#fff8;box-shadow:0 16px #c98caf;}
+.scene-mixer .mixer-head i {position:absolute;left:45%;bottom:-27%;width:9%;height:35%;background:linear-gradient(90deg,#849f9c,#f4ffff,#8ca7a2);border-radius:0 0 8px 8px;}
+.scene-mixer .mixer-bowl {position:relative;display:block;width:83%;height:29%;border:5px solid #9eb8b3;border-top:3px solid #f9ffff;border-radius:8px 8px 45% 45%;background:linear-gradient(100deg,#dff1e9,#fff 48%,#c5ded5);box-shadow:0 5px #78968e;}
+
+/* Correção de legibilidade da geladeira: ocupa toda a largura útil do painel. */
+.fridge-dialog {
+  width:min(1160px, calc(100vw - 28px)) !important;
+  max-width:1160px !important;
+  padding:clamp(14px,1.8vw,24px) !important;
+}
+.fridge-open-scene {
+  width:100% !important;
+  height:clamp(330px,56vh,510px) !important;
+  min-height:330px !important;
+  padding:clamp(8px,1vw,14px) !important;
+}
+.fridge-cabinet {
+  width:100% !important;
+  max-width:none !important;
+  flex:1 1 100% !important;
+  height:100% !important;
+  min-width:0 !important;
+}
+.fridge-interior {
+  grid-template-rows:minmax(100px,1.15fr) minmax(76px,.9fr) minmax(76px,.9fr) minmax(68px,.8fr) !important;
+  gap:clamp(6px,.8vw,10px) !important;
+  padding:clamp(10px,1.2vw,16px) !important;
+}
+.fridge-freezer-compartment { padding-left:clamp(88px,10vw,130px) !important; }
+.fridge-freezer-compartment .food-item,
+.fridge-shelf .food-item,
+.fridge-drawer .food-item { max-width:none !important; }
+.fridge-shelf .food-item span,
+.fridge-drawer .food-item span,
+.fridge-freezer-compartment .food-item span { font-size:clamp(27px,3vw,42px) !important; max-height:none !important; }
+.fridge-shelf .food-item small,
+.fridge-drawer .food-item small,
+.fridge-freezer-compartment .food-item small { font-size:clamp(10px,.95vw,13px) !important; }
+.fridge-shelf .food-action,
+.fridge-drawer .food-action,
+.fridge-freezer-compartment .food-action { font-size:clamp(9px,.8vw,11px) !important; padding:3px 7px !important; }
+.fridge-cabinet .fridge-door { display:flex !important; width:50% !important; }
+.fridge-cabinet .fridge-door.left-door { left:0 !important; right:auto !important; }
+.fridge-cabinet .fridge-door.right-door { right:0 !important; left:auto !important; }
+.fridge-dialog.is-open .fridge-cabinet .left-door { transform:rotateY(-112deg) !important; }
+.fridge-dialog.is-open .fridge-cabinet .right-door { transform:rotateY(112deg) !important; }
+
+/* Os mantimentos conservam seus SVGs originais quando chegam à bancada. */
+.workbench-food { cursor:default !important; pointer-events:none !important; }
+.workbench-food:disabled { opacity:1 !important; }
+.workbench-food b svg,
+.held-food-ghost b svg,
+.blender-piece svg,
+.blender-food span svg {
+  display:block; width:clamp(30px,3.4vw,46px); height:clamp(30px,3.4vw,46px);
+  overflow:visible; filter:drop-shadow(0 2px 1px #71502a33);
+}
+.workbench-food b { display:grid; place-items:center; }
+.blender-piece { display:grid; place-items:center; }
+
+/* Pia acoplada à mesma linha superior da bancada, fora do eixo da batedeira e tábua. */
+.scene-sink {
+  left:auto !important; right:2.5% !important; top:auto !important;
+  bottom:7% !important; width:18% !important; height:19% !important;
+  z-index:11 !important; transform:none !important;
+  border-radius:8px 8px 12px 12px !important;
+  box-shadow:0 0 0 4px #f5d39a, 0 5px 0 #9a6339, inset 0 3px #fff !important;
+}
+.scene-sink .basin { bottom:8% !important; height:55% !important; }
+.scene-sink .tap { top:-62% !important; }
+.scene-sink.water-running:after {
+  content:""; position:absolute; left:48%; top:19%; height:45%; width:5px;
+  border-radius:8px; background:linear-gradient(#bdf7ff,#55c9e8); opacity:.9;
+  animation:sink-water-flow .22s linear infinite alternate; z-index:3;
+}
+@keyframes sink-water-flow { from { transform:scaleY(.7); opacity:.65; } to { transform:scaleY(1); opacity:1; } }
+.countertop-work-area { right:21% !important; }
+@media(max-width:760px) {
+  .fridge-open-scene { height:48vh !important; min-height:270px !important; }
+  .fridge-interior { grid-template-rows:minmax(75px,1.1fr) repeat(2,minmax(60px,.9fr)) minmax(55px,.8fr) !important; }
+  .scene-sink { right:1.5% !important; width:19% !important; bottom:6% !important; }
+  .countertop-work-area { right:22% !important; }
+}
+@media(max-width:480px) {
+  .fridge-dialog { padding:10px !important; }
+  .fridge-open-scene { height:45vh !important; min-height:235px !important; }
+  .fridge-interior { grid-template-rows:minmax(62px,1.05fr) repeat(2,minmax(48px,.9fr)) minmax(44px,.8fr) !important; padding:5px !important; gap:3px !important; }
+  .fridge-freezer-compartment { padding-left:58px !important; }
+  .fridge-freezer-compartment>b { left:4px !important; font-size:8px !important; }
+  .fridge-shelf .food-item span,.fridge-drawer .food-item span,.fridge-freezer-compartment .food-item span { font-size:clamp(17px,5vw,25px) !important; }
+  .fridge-shelf .food-item small,.fridge-drawer .food-item small,.fridge-freezer-compartment .food-item small { font-size:8px !important; }
+  .fridge-shelf .food-action,.fridge-drawer .food-action,.fridge-freezer-compartment .food-action { font-size:7px !important; padding:2px 3px !important; }
+  .scene-sink { width:20% !important; height:19% !important; right:1% !important; bottom:6% !important; }
+}
+
+
+/* CORREÇÃO DEFINITIVA DA GELADEIRA — layout em largura total, sem encolhimento flex */
+.fridge-dialog {
+  width: min(1240px, calc(100vw - 24px)) !important;
+  max-width: 1240px !important;
+  max-height: 96vh !important;
+  margin: auto !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+  padding: clamp(14px, 2vw, 26px) !important;
+}
+.fridge-dialog[open] {
+  display: flex !important;
+  flex-direction: column !important;
+}
+.fridge-dialog .fridge-title {
+  flex: 0 0 auto !important;
+}
+.fridge-open-scene {
+  display: block !important;
+  width: 100% !important;
+  height: clamp(350px, 61vh, 560px) !important;
+  min-height: 350px !important;
+  flex: 0 0 auto !important;
+  box-sizing: border-box !important;
+  padding: 12px !important;
+  overflow: hidden !important;
+}
+.fridge-cabinet {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  flex: none !important;
+  perspective: 1400px !important;
+  overflow: visible !important;
+}
+.fridge-interior {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  box-sizing: border-box !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: minmax(104px, 1.18fr) minmax(88px, 1fr) minmax(88px, 1fr) minmax(76px, .86fr) !important;
+  gap: clamp(7px, .9vw, 12px) !important;
+  padding: clamp(12px, 1.5vw, 20px) !important;
+  overflow: hidden !important;
+}
+.fridge-freezer-compartment,
+.fridge-shelf,
+.fridge-drawer {
+  position: relative !important;
+  display: flex !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+  align-items: center !important;
+  justify-content: space-evenly !important;
+  gap: clamp(6px, 1vw, 14px) !important;
+  padding: 7px clamp(8px, 1vw, 14px) !important;
+  overflow: visible !important;
+}
+.fridge-freezer-compartment {
+  padding-left: clamp(100px, 11vw, 150px) !important;
+  background: linear-gradient(180deg, #e8faff, #c1e5ef) !important;
+  border: 4px solid #a9cbd2 !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 0 12px #5e9da533, 0 4px #83b3bd !important;
+}
+.fridge-freezer-compartment > b {
+  position: absolute !important;
+  left: clamp(10px, 1.2vw, 18px) !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  white-space: nowrap !important;
+  font-size: clamp(11px, 1vw, 14px) !important;
+}
+.fridge-shelf,
+.fridge-drawer {
+  background: linear-gradient(180deg, #f8ffff, #d9eeee) !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 -7px #9ebfc0, 0 3px #faffff !important;
+}
+.fridge-shelf:after { display: none !important; }
+.fridge-shelf .food-item,
+.fridge-drawer .food-item,
+.fridge-freezer-compartment .food-item {
+  display: flex !important;
+  flex: 1 1 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  box-sizing: border-box !important;
+  padding: 5px 4px !important;
+  gap: 4px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: visible !important;
+  border: 2px solid #c7dedb !important;
+  border-radius: 12px !important;
+  background: #fffdf5 !important;
+  box-shadow: 0 3px #9dbdb8 !important;
+}
+.fridge-shelf .food-item > span,
+.fridge-drawer .food-item > span,
+.fridge-freezer-compartment .food-item > span {
+  display: block !important;
+  flex: 0 0 auto !important;
+  max-height: none !important;
+  font-size: clamp(30px, 3.5vw, 46px) !important;
+  line-height: 1.05 !important;
+}
+.fridge-shelf .food-item > small,
+.fridge-drawer .food-item > small,
+.fridge-freezer-compartment .food-item > small {
+  display: block !important;
+  font-size: clamp(11px, 1vw, 14px) !important;
+  line-height: 1.1 !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+}
+.fridge-shelf .food-action,
+.fridge-drawer .food-action,
+.fridge-freezer-compartment .food-action {
+  display: block !important;
+  margin: 0 !important;
+  padding: 4px 8px !important;
+  font-size: clamp(9px, .8vw, 11px) !important;
+  line-height: 1.1 !important;
+  white-space: nowrap !important;
+}
+.fridge-cabinet .fridge-door {
+  display: flex !important;
+  position: absolute !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 50% !important;
+  z-index: 8 !important;
+  backface-visibility: hidden !important;
+  transition: transform .85s cubic-bezier(.2,.75,.25,1) !important;
+}
+.fridge-cabinet .fridge-door.left-door {
+  left: 0 !important;
+  right: auto !important;
+  transform-origin: left center !important;
+  transform: rotateY(0deg) !important;
+}
+.fridge-cabinet .fridge-door.right-door {
+  right: 0 !important;
+  left: auto !important;
+  transform-origin: right center !important;
+  transform: rotateY(0deg) !important;
+}
+.fridge-dialog.is-open .fridge-cabinet .fridge-door.left-door {
+  transform: rotateY(-112deg) !important;
+}
+.fridge-dialog.is-open .fridge-cabinet .fridge-door.right-door {
+  transform: rotateY(112deg) !important;
+}
+.fridge-selection {
+  flex: 0 0 auto !important;
+  min-height: 30px !important;
+  margin: 0 !important;
+  text-align: center !important;
+}
+@media (max-width: 700px) {
+  .fridge-dialog { width: calc(100vw - 12px) !important; padding: 10px !important; }
+  .fridge-open-scene { height: 54vh !important; min-height: 300px !important; padding: 7px !important; }
+  .fridge-interior {
+    grid-template-rows: minmax(76px, 1.1fr) minmax(66px, 1fr) minmax(66px, 1fr) minmax(58px, .85fr) !important;
+    gap: 5px !important;
+    padding: 7px !important;
+  }
+  .fridge-freezer-compartment { padding-left: 76px !important; gap: 3px !important; }
+  .fridge-freezer-compartment > b { left: 5px !important; font-size: 9px !important; }
+  .fridge-shelf .food-item > span,
+  .fridge-drawer .food-item > span,
+  .fridge-freezer-compartment .food-item > span { font-size: clamp(20px, 5vw, 32px) !important; }
+  .fridge-shelf .food-item > small,
+  .fridge-drawer .food-item > small,
+  .fridge-freezer-compartment .food-item > small { font-size: clamp(8px, 2vw, 11px) !important; }
+  .fridge-shelf .food-action,
+  .fridge-drawer .food-action,
+  .fridge-freezer-compartment .food-action { font-size: 7px !important; padding: 2px 4px !important; }
+}
+
+
+/* REFINO DAS ESTAÇÕES — componentes no mesmo sistema visual do liquidificador e micro-ondas */
+.prep-dialog {
+  width:min(820px,calc(100vw - 28px)); max-width:820px; max-height:92dvh;
+  overflow:auto; position:relative; box-sizing:border-box;
+  border:6px solid #fff0c5; border-radius:26px; padding:clamp(16px,2.5vw,26px);
+  background:#fffaf0; color:#633a25; box-shadow:0 10px #b84e27;
+}
+.prep-dialog::backdrop { background:#3d251aab; backdrop-filter:blur(4px); }
+.prep-dialog .dialog-head { display:flex; align-items:center; gap:13px; margin:0 34px 8px 0; }
+.prep-dialog .dialog-head>span { width:56px; height:56px; display:grid; place-items:center; flex:0 0 56px; border-radius:16px; background:#ffedc4; border:2px solid #eac47a; font-size:34px; }
+.prep-dialog .dialog-head small { display:block; color:#b77b48; font-size:10px; font-weight:900; letter-spacing:1.2px; }
+.prep-dialog .dialog-head h2 { margin:2px 0 0; color:#9b512d; font-size:clamp(21px,3vw,29px); line-height:1.1; }
+.prep-intro { margin:8px 0 15px; color:#8a623e; font-size:13px; line-height:1.45; }
+.prep-section-title { margin:16px 0 9px; color:#a66b3e; font-size:11px; letter-spacing:1px; }
+.prep-status { min-height:20px; text-align:center; color:#80583b; font-size:13px; font-weight:900; }
+.prep-progress { width:min(390px,90%); height:11px; margin:8px auto 0; overflow:hidden; border:2px solid #d0ad6b; border-radius:99px; background:#e5d7b7; }
+.prep-progress i { display:block; width:0; height:100%; border-radius:99px; background:linear-gradient(90deg,#9acb72,#4cae80); transition:width 1.8s linear; }
+.prep-food-choice {
+  min-width:82px; min-height:76px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  padding:7px 10px; border:2px solid #e5bd73; border-radius:13px; background:#fff; color:#80583b;
+  box-shadow:0 3px #d8ad63; cursor:pointer; transition:transform .15s,border-color .15s;
+}
+.prep-food-choice:hover { transform:translateY(-3px); border-color:#d89136; }
+.prep-food-choice span { font-size:32px; line-height:1; }
+.prep-food-choice small { font-size:10px; font-weight:900; }
+.prep-empty { display:block; width:100%; padding:12px; text-align:center; color:#987c5e; font-size:12px; line-height:1.4; }
+.cutting-food-list,.sink-food-list { display:flex; flex-wrap:wrap; justify-content:center; gap:9px; min-height:78px; margin-bottom:16px; }
+
+/* Tábua: ilustração grande e limpa; a faca se move sobre o alimento, sem textos gigantes. */
+.cutting-game { padding:14px; margin:12px 0; border:2px solid #eac47a; border-radius:18px; background:linear-gradient(135deg,#fff1d0,#f5d49d); }
+.cutting-board-visual {
+  width:min(430px,100%); height:158px; margin:0 auto 12px; position:relative; display:grid; place-items:center;
+  overflow:hidden; border:8px solid #956039; border-radius:25px 25px 20px 20px;
+  background:repeating-linear-gradient(0deg,#d8a36a 0 15px,#c88d54 15px 18px);
+  box-shadow:inset 0 4px 0 #f7d5a4,inset 0 -5px 0 #9c6539,0 6px #754321;
+}
+.cutting-board-groove { position:absolute; inset:9px; border:2px solid #f1c58c88; border-radius:18px; pointer-events:none; }
+.cutting-food { position:relative; z-index:2; font-size:clamp(54px,7vw,76px); line-height:1; filter:drop-shadow(0 4px 2px #57351d55); transition:transform .2s; }
+.cutting-knife { position:absolute; z-index:3; top:10px; left:calc(50% + 22px); font-size:49px; opacity:.18; transform:rotate(-35deg); transform-origin:70% 80%; }
+.cutting-slices { position:absolute; z-index:1; bottom:29px; right:calc(50% - 88px); color:#f8d9a9; font-size:17px; opacity:0; letter-spacing:-4px; transform:rotate(-12deg); }
+.cutting-board-visual.is-cutting .cutting-knife { opacity:1; animation:prep-knife-chop .23s ease-in-out infinite alternate; }
+.cutting-board-visual.is-cutting .cutting-food { animation:prep-food-chop .23s ease-in-out infinite alternate; }
+.cutting-board-visual.is-done .cutting-food { transform:translateX(-23px) scale(.93); }
+.cutting-board-visual.is-done .cutting-slices { opacity:1; animation:prep-slices .35s ease-out; }
+@keyframes prep-knife-chop { from{transform:translate(0,-9px) rotate(-35deg)} to{transform:translate(-13px,40px) rotate(-17deg)} }
+@keyframes prep-food-chop { from{transform:translateY(0) scale(1)} to{transform:translateY(3px) scale(.96)} }
+@keyframes prep-slices { from{transform:translateX(-12px) rotate(-12deg);opacity:0} to{transform:translateX(0) rotate(-12deg);opacity:1} }
+
+/* Pia: torneira, jato, cuba com água e ondas; o ingrediente recebe banho durante o ciclo. */
+.sink-game { padding:14px; margin:12px 0; border:2px solid #a9d0d1; border-radius:18px; background:linear-gradient(135deg,#e9fbf7,#c8e9e7); }
+.sink-visual {
+  width:min(430px,100%); height:190px; margin:0 auto 12px; position:relative; overflow:hidden;
+  border-radius:16px; background:linear-gradient(#e9f7f4 0 60%,#d0e8df 60% 100%);
+}
+.sink-faucet { position:absolute; top:10px; left:50%; width:75px; height:75px; transform:translateX(-50%); }
+.sink-faucet:before { content:""; position:absolute; left:16px; top:0; width:40px; height:55px; border:9px solid #91b7b8; border-bottom:0; border-radius:25px 25px 0 0; background:linear-gradient(90deg,#9bbfc0,#f4ffff 50%,#8baeb0); }
+.sink-faucet:after { content:""; position:absolute; right:0; top:40px; width:37px; height:15px; border:8px solid #91b7b8; border-left:0; border-radius:0 14px 14px 0; background:#e9ffff; }
+.sink-faucet i { position:absolute; z-index:2; right:8px; top:29px; width:10px; height:10px; border-radius:50%; background:#70a0a2; }
+.sink-water-stream { position:absolute; z-index:2; top:61px; left:calc(50% + 19px); width:7px; height:0; border-radius:8px; background:repeating-linear-gradient(180deg,#65d9ee 0 8px,#b7f6ff 8px 13px); opacity:0; }
+.sink-basin { position:absolute; left:13%; right:13%; bottom:12px; height:78px; display:grid; place-items:center; border:8px solid #86afb1; border-top-width:6px; border-radius:7px 7px 28px 28px; background:linear-gradient(#bcece9,#73c9c9); box-shadow:inset 0 7px #eaffff,inset 0 -9px #65b4b6,0 5px #6e9898; }
+.sink-basin>span { position:relative; z-index:3; font-size:48px; line-height:1; filter:drop-shadow(0 3px 2px #315b4d55); }
+.sink-water-ripple { position:absolute; bottom:10px; width:62%; height:8px; border-radius:50%; background:#eaffff99; opacity:0; }
+.sink-sparkle { position:absolute; color:#fff; font-size:24px; opacity:0; }
+.sparkle-one { left:22%; bottom:50px; }.sparkle-two { right:22%; bottom:62px; }
+.sink-visual.is-washing .sink-water-stream { height:76px; opacity:1; animation:sink-stream .18s linear infinite; }
+.sink-visual.is-washing .sink-water-ripple { opacity:1; animation:sink-ripple .5s ease-in-out infinite alternate; }
+.sink-visual.is-washing .sink-basin>span { animation:sink-food-bob .32s ease-in-out infinite alternate; }
+.sink-visual.is-washing .sink-sparkle { opacity:1; animation:sink-sparkle .65s ease-in-out infinite alternate; }
+.sink-visual.is-clean .sink-basin>span { animation:sink-clean-pop .35s ease-out; }
+.sink-visual.is-clean .sink-sparkle { opacity:1; }
+@keyframes sink-stream { from{transform:scaleY(.8);opacity:.7}to{transform:scaleY(1);opacity:1} }
+@keyframes sink-ripple { from{transform:scaleX(.7);opacity:.45}to{transform:scaleX(1.1);opacity:1} }
+@keyframes sink-food-bob { from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-5px) rotate(3deg)} }
+@keyframes sink-sparkle { from{transform:scale(.6) rotate(0);opacity:.35}to{transform:scale(1.15) rotate(25deg);opacity:1} }
+@keyframes sink-clean-pop { 50%{transform:scale(1.18)} }
+
+/* A tábua fica em um espaço próprio à direita; não encobre nem desloca a batedeira. */
+.counter-appliances { position:absolute !important; z-index:7 !important; }
+.scene-mixer { position:relative !important; z-index:8 !important; }
+.scene-cutting-board {
+  left:auto !important; right:3% !important; bottom:25% !important;
+  width:11% !important; height:13% !important; z-index:6 !important;
+  transform:rotate(-2deg) !important;
+}
+.scene-cutting-board:hover { transform:translateY(-4px) rotate(0) !important; }
+
+/* Geladeira: quatro fileiras sempre cabem dentro do quadro, inclusive a gaveta do alface. */
+.fridge-dialog {
+  max-height:96dvh !important; overflow-y:auto !important; overflow-x:hidden !important;
+  display:block !important; box-sizing:border-box !important;
+}
+.fridge-dialog[open] { display:flex !important; flex-direction:column !important; gap:8px !important; }
+.fridge-dialog .fridge-title { flex:0 0 auto !important; padding:0 !important; margin:0 !important; }
+.fridge-open-scene {
+  flex:0 0 auto !important; height:clamp(250px,calc(100dvh - 215px),430px) !important;
+  min-height:0 !important; max-height:none !important; padding:8px !important;
+  overflow:hidden !important; box-sizing:border-box !important;
+}
+.fridge-cabinet { height:100% !important; min-height:0 !important; overflow:hidden !important; }
+.fridge-interior {
+  inset:0 !important; height:100% !important; width:100% !important;
+  grid-template-rows:repeat(4,minmax(0,1fr)) !important;
+  gap:clamp(4px,.65vw,8px) !important; padding:clamp(7px,1vw,12px) !important;
+  overflow:hidden !important; box-sizing:border-box !important;
+}
+.fridge-freezer-compartment,.fridge-shelf,.fridge-drawer {
+  min-height:0 !important; height:auto !important; overflow:hidden !important;
+  padding:3px clamp(5px,.8vw,10px) !important; gap:clamp(3px,.6vw,8px) !important;
+}
+.fridge-freezer-compartment { padding-left:clamp(72px,9vw,112px) !important; }
+.fridge-shelf .food-item,.fridge-drawer .food-item,.fridge-freezer-compartment .food-item {
+  min-height:0 !important; height:100% !important; overflow:hidden !important;
+  padding:2px !important; gap:2px !important; flex-direction:column !important;
+}
+.fridge-shelf .food-item>span,.fridge-drawer .food-item>span,.fridge-freezer-compartment .food-item>span {
+  font-size:clamp(19px,3vw,35px) !important; line-height:1 !important;
+}
+.fridge-shelf .food-item>small,.fridge-drawer .food-item>small,.fridge-freezer-compartment .food-item>small {
+  font-size:clamp(8px,.8vw,11px) !important; line-height:1 !important;
+}
+.fridge-shelf .food-action,.fridge-drawer .food-action,.fridge-freezer-compartment .food-action {
+  font-size:clamp(7px,.68vw,9px) !important; padding:2px 5px !important; line-height:1 !important;
+}
+.fridge-selection { flex:0 0 auto !important; margin:0 !important; min-height:30px !important; }
+.fridge-dialog>.primary-button { flex:0 0 auto !important; margin:0 0 2px auto !important; }
+@media(max-height:560px) {
+  .fridge-open-scene { height:clamp(220px,calc(100dvh - 205px),300px) !important; }
+  .fridge-dialog .fridge-title h2 { font-size:21px !important; }
+  .fridge-dialog .fridge-title p { font-size:11px !important; margin:2px 0 !important; }
+  .fridge-dialog .fridge-title>span { font-size:34px !important; }
+}
+@media(max-width:700px) {
+  .prep-dialog { width:calc(100vw - 16px); padding:14px; }
+  .prep-dialog .dialog-head>span { width:46px; height:46px; flex-basis:46px; font-size:28px; }
+  .sink-visual { height:170px; }
+  .fridge-open-scene { height:clamp(235px,calc(100dvh - 225px),390px) !important; }
+  .fridge-freezer-compartment { padding-left:64px !important; }
+  .fridge-shelf .food-item>span,.fridge-drawer .food-item>span,.fridge-freezer-compartment .food-item>span { font-size:clamp(17px,4vw,27px) !important; }
+}
+
+
+/* MASTER NUTRI — bancada compacta em uma única fileira */
+.countertop-work-area { right: 21%; overflow: hidden; }
+.countertop-food-items {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 2px;
+  overflow: hidden;
+}
+.workbench-food {
+  position: relative;
+  flex: 0 0 calc(12.5% - 2px);
+  width: calc(12.5% - 2px);
+  min-width: 0;
+  height: 100%;
+  padding: 3px 2px 1px;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  align-items: center;
+  gap: 0;
+  overflow: hidden;
+}
+.workbench-food-icon {
+  position: relative;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  align-self: start;
+}
+.workbench-food-icon b {
+  display: block;
+  font-size: clamp(20px, 2.1vw, 30px);
+  line-height: 1;
+  filter: drop-shadow(0 2px 1px #70451e33);
+}
+.workbench-food small {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  font-size: clamp(7px, .67vw, 9px);
+  line-height: 1.1;
+  font-weight: 900;
+}
+.workbench-food-icon .food-status-badge {
+  position: absolute;
+  right: 2px;
+  top: 0;
+  font-size: 10px;
+  font-style: normal;
+}
+.clear-workbench {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #fbe2b5;
+  padding: 0 3px;
+  margin-left: auto;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  filter: drop-shadow(0 1px 1px #70451e66);
+}
+.clear-workbench svg { display: block; width: 17px; height: 17px; }
+.clear-workbench:hover { color: #fff4d8; transform: scale(1.12); }
+.counter-front { gap: 8px; }
+.counter-front small { white-space: nowrap; }
+@media(max-width:480px) {
+  .countertop-food-items { gap: 1px; }
+  .workbench-food { flex-basis: calc(12.5% - 1px); width: calc(12.5% - 1px); }
+  .workbench-food-icon b { font-size: clamp(16px, 4vw, 21px); }
+  .workbench-food small { font-size: 6px; }
+  .counter-front { gap: 4px; }
+  .clear-workbench { font-size: 14px; }
+}
+
+
+/* ETAPA 18 — correções de layout da bancada e estações de preparo */
+.countertop-work-area {
+  left: 1.5% !important;
+  right: 1.5% !important;
+  overflow: hidden !important;
+}
+.countertop-food-items {
+  display: grid !important;
+  grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+  grid-auto-flow: row;
+  align-items: center !important;
+  justify-items: stretch !important;
+  align-content: center !important;
+  gap: 2px !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0;
+  overflow: hidden !important;
+  padding: 2px !important;
+}
+.workbench-food {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: clamp(17px, 2vw, 25px) minmax(0, 1fr) !important;
+  grid-template-rows: 1fr !important;
+  align-items: center !important;
+  justify-items: start !important;
+  justify-content: stretch !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  padding: 2px !important;
+  gap: 2px !important;
+  overflow: visible !important;
+  transform: none !important;
+  text-align: left !important;
+}
+.workbench-food-icon {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+.workbench-food-icon b {
+  display: block !important;
+  font-size: clamp(16px, 2vw, 25px) !important;
+  line-height: 1 !important;
+  filter: none !important;
+}
+.workbench-food small {
+  display: block !important;
+  align-self: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  overflow-wrap: anywhere !important;
+  text-overflow: clip !important;
+  text-align: left !important;
+  font-size: clamp(6px, .68vw, 9px) !important;
+  line-height: 1.05 !important;
+  font-weight: 900 !important;
+}
+.food-status-badges {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 1px !important;
+  position: static !important;
+  width: 100% !important;
+  min-height: 9px;
+  line-height: 1 !important;
+}
+.workbench-food-icon .food-status-badge {
+  position: static !important;
+  display: inline-block !important;
+  font-size: 8px !important;
+  line-height: 1 !important;
+  font-style: normal !important;
+}
+.counter-front {
+  padding-right: 42px !important;
+}
+.clear-workbench {
+  position: absolute !important;
+  right: 10px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  z-index: 20 !important;
+  width: 28px !important;
+  height: 25px !important;
+  min-width: 28px !important;
+  color: #fbe2b5 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+.clear-workbench svg {
+  width: 21px !important;
+  height: 21px !important;
+}
+.clear-workbench:hover {
+  transform: translateY(-50%) scale(1.12) !important;
+}
+.workbench-empty {
+  grid-column: 1 / -1;
+  justify-self: center;
+  text-align: center;
+}
+
+/* As bandejas do liquidificador e da batedeira passam a rolar quando
+   houver muitos ingredientes, sem esconder os últimos itens. */
+.blender-dialog,
+.station-dialog,
+.mixer-dialog {
+  max-height: 90vh !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+.blender-workbench {
+  height: auto !important;
+  min-height: clamp(230px, 38vh, 330px) !important;
+  max-height: none !important;
+  flex: 0 0 auto !important;
+  overflow: visible !important;
+}
+.blender-instructions,
+.mixer-side {
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+.blender-tray {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-content: flex-start !important;
+  justify-content: flex-start !important;
+  min-height: 70px !important;
+  max-height: min(28vh, 230px) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  padding: 4px 5px 10px !important;
+  scrollbar-width: thin;
+}
+.mixer-work-area {
+  min-height: 0 !important;
+  height: auto !important;
+  align-items: stretch !important;
+  overflow: visible !important;
+}
+.mixer-side {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.mixer-side .blender-tray {
+  flex: 0 1 auto !important;
+}
+@media (max-width: 650px) {
+  .countertop-food-items { gap: 1px !important; }
+  .workbench-food {
+    grid-template-columns: 16px minmax(0, 1fr) !important;
+    gap: 1px !important;
+    padding: 1px !important;
+  }
+  .workbench-food-icon b { font-size: 16px !important; }
+  .workbench-food small { font-size: 6px !important; }
+  .food-status-badges { min-height: 8px; }
+  .workbench-food-icon .food-status-badge { font-size: 7px !important; }
+  .clear-workbench { right: 5px !important; }
+  .blender-workbench { grid-template-columns: minmax(100px, .8fr) minmax(0, 1.2fr) !important; }
+  .mixer-work-area { grid-template-columns: 1fr !important; }
+  .mixing-bowl { width: min(100%, 230px) !important; }
+}
+
+
+/* Ajustes da bancada: ícone acima, nome abaixo e selos no canto inferior direito. */
+.workbench-food {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  justify-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  text-align: center !important;
+  padding: 3px 2px 2px !important;
+}
+.workbench-food-icon {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  justify-self: stretch !important;
+  align-self: stretch !important;
+  width: 100% !important;
+  min-height: 0 !important;
+}
+.workbench-food-icon b {
+  display: block !important;
+  line-height: 1 !important;
+}
+.workbench-food small {
+  grid-column: 1 !important;
+  justify-self: center !important;
+  align-self: end !important;
+  width: 100% !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  overflow-wrap: normal !important;
+}
+.workbench-food-icon .food-status-badges {
+  position: absolute !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  width: auto !important;
+  min-height: 0 !important;
+  gap: 0 !important;
+  pointer-events: none !important;
+}
+.workbench-food-icon .food-status-badge {
+  position: static !important;
+  display: inline-block !important;
+  font-size: clamp(8px, .8vw, 11px) !important;
+  line-height: 1 !important;
+  font-style: normal !important;
+  filter: drop-shadow(0 1px 1px #fff8e8);
+}
+@media (max-width: 650px) {
+  .workbench-food { grid-template-columns: minmax(0, 1fr) !important; }
+  .workbench-food small { text-align: center !important; }
+}
+
+/* ETAPA 21 — contador compacto, lixeira à direita e micro-ondas por alimento. */
+.counter-front { justify-content:flex-start !important; }
+.counter-brand {
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:9px !important;
+  white-space:nowrap !important;
+  margin-right:auto !important;
+}
+.counter-brand #workbenchCount {
+  display:inline-block !important;
+  font-size:clamp(9px,.85vw,12px) !important;
+  font-weight:900 !important;
+  letter-spacing:.3px !important;
+  color:#fff0cf !important;
+}
+.clear-workbench { right:10px !important; left:auto !important; }
+.fridge-dialog .fridge-title p,
+.pantry-dialog .fridge-title p,
+.fridge-dialog .fridge-selection,
+.pantry-dialog .fridge-selection { display:none !important; }
+.microwave-food-list {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  gap:9px !important;
+  max-height:150px !important;
+  overflow:auto !important;
+}
+.microwave-select-prompt { font-size:12px; color:#806044; font-weight:800; }
+.microwave-food-options {
+  display:flex !important;
+  flex-wrap:wrap !important;
+  justify-content:center !important;
+  gap:8px !important;
+  width:100% !important;
+}
+.microwave-food-option {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:3px !important;
+  min-width:66px !important;
+  padding:7px 9px !important;
+  border:2px solid #d8c6a6 !important;
+  border-radius:10px !important;
+  background:#fff8e8 !important;
+  color:#765338 !important;
+  cursor:pointer !important;
+}
+.microwave-food-option span { font-size:25px !important; line-height:1.1 !important; }
+.microwave-food-option small { font-size:10px !important; font-weight:800 !important; }
+.microwave-food-option.selected { border-color:#e87932 !important; background:#ffedcf !important; box-shadow:0 0 0 2px #e8793230 !important; }
+.microwave-food-option:disabled { opacity:.55 !important; cursor:default !important; }
+#placeMicrowaveFood { align-self:stretch; }
+#placeMicrowaveFood:disabled { opacity:.5; cursor:not-allowed; }
+@media(max-width:600px) {
+  .counter-brand { gap:5px !important; }
+  .counter-front { padding-right:38px !important; }
+  .microwave-food-list { max-height:125px !important; }
+  .microwave-food-option { min-width:55px !important; padding:5px 6px !important; }
+}
+
+/* ETAPA 22 — lixeira reposicionada à esquerda da pia, sem ficar encoberta. */
+.clear-workbench {
+  right: calc(21.5% + 8px) !important;
+  left: auto !important;
+  z-index: 11 !important;
+}
+@media (max-width: 600px) {
+  .clear-workbench {
+    right: calc(21% + 8px) !important;
+  }
+}
