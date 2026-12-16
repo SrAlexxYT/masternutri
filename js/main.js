@@ -635,16 +635,117 @@ function closeStation(){stationDialog.close()}
 document.querySelector("#closeStation").addEventListener("click",closeStation);
 document.querySelector("#closeStationBottom").addEventListener("click",closeStation);
 
+
 document.querySelectorAll("[data-info]").forEach(button=>button.addEventListener("click",()=>{
   const recipes=button.dataset.info==="recipes";
-  showInfo(recipes?"📖":"🥦",recipes?"Livro de receitas":"Cantinho da nutrição",
-    recipes?"O livro de receitas vai guardar preparações, ingredientes e etapas de cada prato. Em breve!":"Vamos aprender a diferença entre alimentos in natura, processados e ultraprocessados enquanto cozinhamos. A classificação depende da composição e do grau de processamento, não apenas do método de preparo.");
+
+  if(recipes){
+    showRecipe();
+  }else{
+    showInfo("🥦","Cantinho da nutrição",
+      "Vamos aprender a diferença entre alimentos in natura, processados e ultraprocessados enquanto cozinhamos. A classificação depende da composição e do grau de processamento, não apenas do método de preparo."
+    );
+  }
 }));
+
+function showRecipe(){
+  document.querySelector("#infoEmoji").textContent="📖";
+  document.querySelector("#infoTitle").textContent="Refrigerante saudável de laranja";
+
+  document.querySelector("#infoText").innerHTML=`
+    <div class="recipe-content">
+
+      <h3>🍊 Ingredientes</h3>
+      <ul>
+        <li>1 laranja</li>
+        <li>Água com gás</li>
+        <li>Gelo (opcional)</li>
+      </ul>
+
+      <h3>👩‍🍳 Modo de preparo</h3>
+
+      <ol class="recipe-steps">
+        <li>
+          <strong>Pegue a laranja</strong>
+          <p>Abra a geladeira, encontre uma laranja e retire-a do estoque. Depois, coloque-a na bancada.</p>
+          <span>📍 Local: Geladeira e bancada</span>
+        </li>
+
+        <li>
+          <strong>Lave a laranja</strong>
+          <p>Abra a pia, selecione a laranja e aguarde o processo de lavagem terminar. A fruta precisa estar limpa antes de continuar.</p>
+          <span>📍 Local: Pia</span>
+        </li>
+
+        <li>
+          <strong>Corte a laranja</strong>
+          <p>Com a fruta lavada, abra a tábua de corte, selecione a laranja e aguarde o corte ser concluído.</p>
+          <span>📍 Local: Tábua de corte</span>
+        </li>
+
+        <li>
+          <strong>Extraia o suco</strong>
+          <p>Leve a laranja ao espremedor, selecione a fruta e pressione o botão para extrair o suco.</p>
+          <span>📍 Local: Espremedor</span>
+        </li>
+
+        <li>
+          <strong>Coloque o suco na bancada</strong>
+          <p>Quando o suco estiver pronto, sirva-o no copo. Ele será colocado automaticamente na bancada.</p>
+          <span>📍 Local: Espremedor e bancada</span>
+        </li>
+
+        <li>
+          <strong>Pegue a água com gás</strong>
+          <p>Abra a geladeira, retire a água com gás e coloque-a na bancada.</p>
+          <span>📍 Local: Geladeira e bancada</span>
+        </li>
+
+        <li>
+          <strong>Pegue o gelo</strong>
+          <p>Retire o gelo da geladeira e coloque-o na bancada. Ele é opcional, mas deixa a bebida mais refrescante.</p>
+          <span>📍 Local: Geladeira e bancada</span>
+        </li>
+
+        <li>
+          <strong>Adicione os ingredientes à jarra</strong>
+          <p>Abra a jarra e adicione o suco de laranja espremido e a água com gás. Se desejar, adicione também o gelo.</p>
+          <span>📍 Local: Jarra</span>
+        </li>
+
+        <li>
+          <strong>Misture a bebida</strong>
+          <p>Com o suco e a água com gás na jarra, pressione o botão de misturar e aguarde a preparação terminar.</p>
+          <span>📍 Local: Jarra</span>
+        </li>
+
+        <li>
+          <strong>Sirva o refrigerante</strong>
+          <p>Quando a mistura estiver pronta, pressione o botão para servir. O refrigerante saudável de laranja será colocado na bancada.</p>
+          <span>📍 Local: Jarra e bancada</span>
+        </li>
+
+        <li class="recipe-final-step">
+          <strong>🎉 Receita concluída!</strong>
+          <p>Parabéns! Você preparou seu próprio refrigerante saudável de laranja utilizando ingredientes naturais. Aproveite sua criação!</p>
+        </li>
+      </ol>
+
+      <p class="recipe-tip">💡 Dica: siga as etapas na ordem indicada. Lembre-se de lavar a fruta antes de utilizá-la!</p>
+
+    </div>
+  `;
+
+  infoDialog.showModal();
+  tone(580);
+}
+
 function showInfo(emoji,title,text){
   document.querySelector("#infoEmoji").textContent=emoji;
   document.querySelector("#infoTitle").textContent=title;
   document.querySelector("#infoText").textContent=text;
-  infoDialog.showModal();tone(580);
+  infoDialog.showModal();
+  tone(580);
 }
 document.querySelector("#closeInfo").addEventListener("click",()=>infoDialog.close());
 document.querySelector("#infoOk").addEventListener("click",()=>infoDialog.close());
