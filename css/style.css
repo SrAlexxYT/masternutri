@@ -2399,3 +2399,52 @@ html.mobile-portrait .app {
   grid-template-columns:minmax(0,1fr)!important;
   grid-template-rows:minmax(0,1fr) auto!important;
 }
+
+
+/* Janela de encerramento da missão do refrigerante saudável de laranja */
+.completion-dialog {
+  width: min(560px, calc(100% - 28px));
+  max-width: 560px;
+  border: 6px solid #fff0c5;
+  border-radius: 26px;
+  padding: 0;
+  overflow: hidden;
+  background: #fffaf0;
+  color: #633a25;
+  box-shadow: 0 10px #b84e27;
+}
+.completion-dialog::backdrop {
+  background: #3d251aab;
+  backdrop-filter: blur(4px);
+}
+.completion-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  padding: clamp(24px, 5vw, 38px);
+  text-align: center;
+}
+.completion-icon { font-size: clamp(42px, 8vw, 64px); }
+.completion-content small {
+  color: #b17a4c;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+.completion-content h2 {
+  margin: 0;
+  color: #e76528;
+  font-size: clamp(28px, 5vw, 38px);
+}
+.completion-content p {
+  margin: 0;
+  color: #80583b;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.completion-content strong {
+  color: #e76528;
+  font-size: 19px;
+}
+.completion-content .primary-button { margin-top: 8px; }
