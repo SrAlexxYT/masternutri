@@ -2063,3 +2063,339 @@ html.mobile-portrait .app {
   0%, 100% { transform: rotate(0deg); }
   50% { transform: rotate(90deg); }
 }
+/* ==========================================================
+   MASTER NUTRI — SISTEMA GLOBAL RESPONSIVO
+   Aplica a mesma lógica a todas as telas e estações do jogo.
+   Mantém o layout desktop original e adapta celulares deitados.
+   ========================================================== */
+
+@media (orientation: landscape) and (pointer: coarse) {
+  :root {
+    --game-gap: clamp(4px, 1.1dvh, 10px);
+    --game-pad: clamp(6px, 1.5vw, 16px);
+    --game-text: clamp(10px, 1.45dvh, 14px);
+    --game-title: clamp(17px, 3.2dvh, 28px);
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  body {
+    display: block;
+    padding: 0 !important;
+    min-height: 100dvh;
+    background: #3d291f;
+    overscroll-behavior: none;
+  }
+
+  .app {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100vw !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    max-height: 100dvh;
+    margin: 0 !important;
+    aspect-ratio: auto !important;
+    border-width: clamp(2px, .45vw, 5px) !important;
+    border-radius: 0 !important;
+    overflow: hidden;
+  }
+
+  .topbar {
+    flex: 0 0 clamp(36px, 7.5dvh, 52px) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 clamp(8px, 1.8vw, 20px) !important;
+  }
+  .brand { font-size: clamp(12px, 2.2vh, 17px) !important; }
+  .brand span { font-size: clamp(16px, 2.8vh, 22px) !important; }
+  .top-actions { gap: clamp(5px, 1vw, 10px) !important; }
+  .score-pill { padding: 3px 8px !important; font-size: clamp(9px, 1.6vh, 12px) !important; }
+  .sound-toggle { width: clamp(27px, 5.5vh, 34px) !important; height: clamp(27px, 5.5vh, 34px) !important; }
+
+  /* Todas as páginas principais usam a área restante do app. */
+  .screen {
+    flex: 1 1 0 !important;
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none;
+    padding: var(--game-pad) !important;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .screen.active { display: flex !important; flex-direction: column !important; }
+
+  /* Menu inicial */
+  #homeScreen { justify-content: center; }
+  .home-content {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    width: 100% !important;
+    max-width: 1100px;
+    height: 100% !important;
+    min-height: 0 !important;
+    margin: 0 auto;
+    align-items: center;
+    gap: 2vw;
+  }
+  .home-copy {
+    width: 54% !important;
+    max-height: 100%;
+    padding: clamp(5px, 1.5dvh, 16px) 0 !important;
+    overflow: auto;
+  }
+  .home-copy h1 {
+    font-size: clamp(36px, 9dvh, 76px) !important;
+    line-height: .86;
+    margin: clamp(7px, 1.8dvh, 16px) 0 !important;
+  }
+  .ribbon, .eyebrow { font-size: clamp(8px, 1.5dvh, 11px) !important; padding: 4px 9px !important; }
+  .home-copy > p { font-size: clamp(11px, 2.3dvh, 17px) !important; margin: clamp(6px, 1.6dvh, 14px) 0 !important; }
+  .home-copy .primary-button { font-size: clamp(11px, 2.2dvh, 16px) !important; padding: clamp(7px, 1.5dvh, 12px) clamp(10px, 1.8vw, 18px) !important; }
+  .home-links { gap: 6px !important; margin-top: clamp(6px, 1.5dvh, 13px) !important; }
+  .home-links .soft-button { font-size: clamp(9px, 1.7dvh, 12px) !important; padding: 6px 9px !important; }
+  .home-mascot { width: 42% !important; height: 100% !important; min-height: 0 !important; }
+  .chef-portrait { max-width: 100%; max-height: 78dvh; object-fit: contain; }
+  .bubble { top: 3%; right: 0; max-width: 85%; padding: 7px 10px; font-size: clamp(9px, 1.7dvh, 12px); }
+  .home-decor { font-size: clamp(25px, 6dvh, 48px) !important; }
+
+  /* Cozinha: cabeçalho, cenário e inventário dividem a altura disponível. */
+  .kitchen-screen { gap: var(--game-gap) !important; padding: var(--game-pad) !important; }
+  .kitchen-heading { flex: 0 0 auto !important; min-height: 0 !important; margin: 0 !important; }
+  .kitchen-heading h2 { font-size: var(--game-title) !important; margin: 2px 0 !important; }
+  .kitchen-heading p { font-size: clamp(8px, 1.55dvh, 11px) !important; margin: 1px 0 !important; }
+  .back-button { padding: 5px 9px !important; font-size: clamp(9px, 1.6dvh, 11px) !important; }
+  .kitchen-scene {
+    flex: 1 1 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    max-width: none !important;
+    margin: 0 !important;
+    border-width: clamp(2px, .5vw, 5px) !important;
+    border-radius: clamp(8px, 1.3vw, 16px) !important;
+  }
+  .window { width: clamp(65px, 13vw, 150px) !important; height: clamp(48px, 24dvh, 105px) !important; border-width: clamp(3px, .7vw, 7px) !important; }
+  .wall-clock { width: clamp(30px, 6dvh, 44px) !important; height: clamp(30px, 6dvh, 44px) !important; border-width: 3px !important; font-size: clamp(13px, 2.8dvh, 20px) !important; }
+  .wall-shelf { width: clamp(75px, 15vw, 150px) !important; }
+  .wall-shelf span { font-size: clamp(13px, 3.5dvh, 22px) !important; }
+  .kitchen-furniture { max-height: 100%; }
+  .scene-fridge, .scene-microwave, .scene-blender, .scene-mixer,
+  .scene-cutting-board, .scene-sink, .scene-stove, .scene-oven,
+  .scene-juicer, .wall-cabinets button {
+    max-height: 100%;
+  }
+  .kitchen-mascot { font-size: clamp(18px, 5dvh, 30px) !important; }
+  .countertop { max-height: 18%; }
+  .inventory { flex: 0 0 auto !important; min-height: 0 !important; max-height: 22dvh; margin: 0 !important; padding: 4px 7px !important; overflow: hidden; }
+  .inventory-title { margin: 0 0 2px !important; }
+  .inventory-title > span { font-size: clamp(15px, 3dvh, 22px) !important; }
+  .inventory-title b { font-size: clamp(9px, 1.5dvh, 12px) !important; }
+  .ingredient-list { min-height: 0 !important; max-height: 13dvh; gap: 4px !important; overflow-x: auto; overflow-y: hidden; }
+  .ingredient { flex: 0 0 clamp(43px, 7vw, 62px) !important; min-height: 0 !important; padding: 3px !important; font-size: clamp(16px, 3.2dvh, 23px) !important; }
+  .ingredient span { font-size: clamp(7px, 1.35dvh, 10px) !important; }
+
+  /* Receitas, nutrição e demais páginas */
+  .subpage { width: 100% !important; max-width: 1100px; min-height: 0; margin: 0 auto; overflow: auto; }
+  .subpage h2 { font-size: clamp(20px, 3.5dvh, 30px) !important; }
+  .subpage > p { font-size: var(--game-text); }
+  .coming-card { max-width: 100%; }
+  .nutrition-cards { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: clamp(5px, 1vw, 12px) !important; }
+  .nutrition-cards article { min-width: 0; padding: clamp(7px, 1.2vw, 14px) !important; }
+  .nutrition-cards article span { font-size: clamp(20px, 4dvh, 32px) !important; }
+  .nutrition-cards article b { font-size: clamp(10px, 1.7dvh, 13px) !important; }
+  .nutrition-cards article small { font-size: clamp(8px, 1.35dvh, 10px) !important; line-height: 1.25 !important; }
+  .nutrition-note { font-size: clamp(8px, 1.4dvh, 11px) !important; }
+
+  /* TODAS as janelas: geladeira, despensa, micro-ondas,
+     liquidificador, batedeira, pia, tábua e diálogos informativos. */
+  dialog[open] {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: auto !important;
+    width: min(96vw, 1050px) !important;
+    max-width: 96vw !important;
+    height: auto;
+    max-height: 94dvh !important;
+    min-height: 0 !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    padding: clamp(8px, 1.5vw, 16px) !important;
+    border-width: clamp(2px, .5vw, 5px) !important;
+    border-radius: clamp(10px, 1.5vw, 18px) !important;
+  }
+  dialog[open] .dialog-close { width: clamp(25px, 5dvh, 32px) !important; height: clamp(25px, 5dvh, 32px) !important; top: 7px !important; right: 7px !important; }
+  dialog[open] .fridge-title { gap: 7px !important; margin: 0 30px 5px 0 !important; }
+  dialog[open] .fridge-title > span { font-size: clamp(23px, 5dvh, 38px) !important; }
+  dialog[open] .fridge-title h2,
+  dialog[open] .dialog-head h2 { font-size: clamp(17px, 3.4dvh, 26px) !important; }
+  dialog[open] .fridge-title small,
+  dialog[open] .dialog-head small { font-size: clamp(7px, 1.35dvh, 10px) !important; }
+  dialog[open] p { line-height: 1.3; }
+  dialog[open] button { max-width: 100%; }
+  dialog[open] .primary-button,
+  dialog[open] .soft-button { font-size: clamp(9px, 1.65dvh, 12px) !important; padding: clamp(5px, 1dvh, 8px) clamp(8px, 1.2vw, 13px) !important; }
+
+  /* Geladeira */
+  .fridge-dialog[open] { display: flex !important; flex-direction: column !important; gap: 5px !important; }
+  .fridge-open-scene { flex: 1 1 auto !important; min-height: 0 !important; height: auto !important; max-height: 68dvh; padding: 6px !important; gap: 6px !important; }
+  .fridge-cabinet { width: min(68vw, 650px) !important; height: min(58dvh, 390px) !important; min-height: 0 !important; flex: 1 1 auto !important; }
+  .fridge-interior { padding: 5px 6px 5px 12px !important; border-width: 5px !important; }
+  .fridge-shelf, .fridge-drawer, .fridge-freezer-compartment { min-height: 0 !important; height: auto !important; flex: 1 1 0 !important; padding: 2px 4px !important; }
+  .fridge-shelf .food-item, .fridge-drawer .food-item, .fridge-freezer-compartment .food-item { min-width: 0 !important; min-height: 0 !important; padding: 1px !important; }
+  .fridge-shelf .food-item span, .fridge-drawer .food-item span, .fridge-freezer-compartment .food-item span { font-size: clamp(15px, 4dvh, 27px) !important; line-height: 1 !important; }
+  .fridge-shelf .food-item small, .fridge-drawer .food-item small, .fridge-freezer-compartment .food-item small { font-size: clamp(7px, 1.45dvh, 10px) !important; }
+  .fridge-selection { margin: 2px 0 !important; padding: 5px !important; min-height: 0 !important; font-size: clamp(8px, 1.4dvh, 10px) !important; }
+
+  /* Despensa e micro-ondas */
+  .pantry-dialog[open], .microwave-dialog[open] { display: flex !important; flex-direction: column !important; gap: 6px !important; }
+  .pantry-cupboard { min-height: 0 !important; max-height: 65dvh; overflow: auto !important; }
+  .pantry-shelf { min-height: 0 !important; padding: 5px !important; }
+  .microwave-scene { min-height: 0 !important; height: auto !important; max-height: 55dvh; }
+  .microwave-food-list { max-height: 17dvh !important; overflow: auto !important; }
+
+  /* Liquidificador e batedeira */
+  .blender-dialog[open] { display: flex !important; flex-direction: column !important; gap: 5px !important; }
+  .blender-workbench { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) !important; min-height: 0 !important; height: auto !important; max-height: 54dvh; gap: 8px !important; padding: 7px !important; overflow: auto !important; }
+  .blender-machine { height: clamp(125px, 34dvh, 230px) !important; transform: scale(.82); transform-origin: center; }
+  .blender-jar { height: clamp(85px, 23dvh, 150px) !important; }
+  .blender-instructions { min-height: 0 !important; padding: 7px !important; }
+  .blender-instructions > b { font-size: clamp(10px, 1.7dvh, 13px) !important; }
+  .blender-tray { max-height: 20dvh !important; min-height: 0 !important; overflow: auto !important; }
+  .blender-status { margin: 3px 0 !important; padding: 5px 8px !important; font-size: clamp(8px, 1.4dvh, 10px) !important; }
+  .blender-controls, .mixer-serve, .blender-serve { gap: 5px !important; flex-wrap: wrap !important; }
+  .mixer-work-area { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 8px !important; min-height: 0 !important; }
+  .mixing-bowl { width: min(34vw, 190px) !important; }
+  .mixer-side { min-height: 0 !important; gap: 5px !important; }
+
+  /* Pia, tábua e outras estações */
+  .prep-dialog[open] { display: flex !important; flex-direction: column !important; gap: 4px !important; }
+  .prep-dialog .dialog-head { margin: 0 30px 3px 0 !important; }
+  .prep-dialog .dialog-head > span { width: clamp(34px, 7dvh, 48px) !important; height: clamp(34px, 7dvh, 48px) !important; flex-basis: clamp(34px, 7dvh, 48px) !important; font-size: clamp(20px, 4dvh, 29px) !important; }
+  .prep-intro { margin: 2px 0 5px !important; font-size: clamp(9px, 1.5dvh, 11px) !important; }
+  .cutting-game, .sink-game { padding: 6px !important; margin: 4px 0 !important; }
+  .cutting-board-visual { height: clamp(70px, 19dvh, 125px) !important; }
+  .sink-visual { height: clamp(80px, 21dvh, 140px) !important; }
+  .prep-section-title { margin: 4px 0 !important; }
+  .cutting-food-list, .sink-food-list { min-height: 0 !important; max-height: 15dvh; overflow: auto !important; margin-bottom: 4px !important; }
+  .prep-food-choice { min-height: 48px !important; padding: 4px 6px !important; }
+  .prep-food-choice span { font-size: clamp(18px, 4dvh, 27px) !important; }
+  .prep-status { font-size: clamp(9px, 1.5dvh, 11px) !important; }
+  .station-dialog[open], .info-dialog[open] { max-width: min(94vw, 600px) !important; }
+  .station-actions { margin: 7px 0 !important; }
+  .dialog-buttons { margin-top: 7px !important; }
+
+  /* Evita que textos e itens longos estourem qualquer janela. */
+  dialog[open] * { min-width: 0; }
+  dialog[open] img, dialog[open] svg { max-width: 100%; }
+  dialog[open] .blender-tray,
+  dialog[open] .microwave-food-list,
+  dialog[open] .pantry-cupboard { overscroll-behavior: contain; }
+}
+
+/* Ajuste para celulares deitados com pouca altura (barras do navegador incluídas). */
+@media (orientation: landscape) and (pointer: coarse) and (max-height: 430px) {
+  .topbar { flex-basis: 32px !important; }
+  .kitchen-screen { gap: 3px !important; padding: 4px !important; }
+  .kitchen-heading h2 { font-size: clamp(15px, 3.2dvh, 20px) !important; }
+  .kitchen-heading p { display: none !important; }
+  .inventory { max-height: 19dvh !important; }
+  .fridge-dialog[open], dialog[open] { max-height: 96dvh !important; }
+  .fridge-open-scene { max-height: 72dvh !important; }
+  .blender-workbench { max-height: 60dvh !important; }
+}
+
+/* Ícone vetorial da água com gás: evita caracteres emoji não suportados. */
+.food-item .sparkling-water-icon { display:inline-flex; align-items:center; justify-content:center; width:1em; height:1em; filter:drop-shadow(0 2px 1px #71502a44); }
+.food-item .sparkling-water-icon svg { display:block; width:100%; height:100%; }
+
+/* Espremedor elétrico: inserido no espaço central sem alterar a posição dos outros aparelhos. */
+.scene-juicer{position:absolute!important;left:35.5%!important;bottom:0!important;width:14%!important;height:58%!important;display:flex!important;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;padding:0!important;transform:none;z-index:9!important;}
+.scene-juicer:hover{transform:translateY(-6px) scale(1.04)!important;}
+.scene-juicer .juicer-top{position:relative;display:block;width:48%;height:12%;border:3px solid #8d9f99;border-radius:50% 50% 5px 5px;background:linear-gradient(90deg,#fff,#dcebe5,#a9c4b9);}
+.scene-juicer .juicer-top i{position:absolute;left:35%;right:35%;top:30%;height:35%;border-radius:50%;background:#f3a33d;}
+.scene-juicer .juicer-body{position:relative;display:block;width:66%;height:43%;border:4px solid #9dbab0;border-radius:9px 9px 15px 15px;background:linear-gradient(90deg,#ffffffdd,#dff4ebaa 50%,#ffffffdd);box-shadow:inset 0 0 10px #6d978455;}
+.scene-juicer .juicer-cone{position:absolute;left:28%;right:28%;top:12%;height:40%;border-radius:50% 50% 35% 35%;background:repeating-linear-gradient(90deg,#f8b64d 0 4px,#e9952f 4px 7px);}
+.scene-juicer .juicer-body b{position:absolute;left:12%;right:12%;bottom:10%;height:24%;border-radius:4px;background:#f2a33c88;}
+.scene-juicer .juicer-base{display:block;width:82%;height:25%;border:4px solid #8ba79e;border-radius:8px 8px 13px 13px;background:linear-gradient(90deg,#b9d1c8,#f5fffa 48%,#a4c5b8);box-shadow:0 5px #66877f;}
+.juicer-dialog{width:min(850px,calc(100% - 24px));}
+.juicer-work-area{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;min-height:300px;padding:18px;border:3px dashed #e6b45c;border-radius:18px;background:linear-gradient(#ffedc4,#f5d49d);}
+.juicer-machine{position:relative;width:min(100%,260px);height:260px;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;}
+.juicer-lid{width:48%;height:13%;border:5px solid #829e96;border-radius:50% 50% 8px 8px;background:linear-gradient(90deg,#fff,#d8ebe3,#a8c7bb);z-index:3;}
+.juicer-press{width:58%;height:27%;display:grid;place-items:center;background:linear-gradient(90deg,#e9f5ed,#fff 50%,#c8ded4);border:5px solid #8da99f;border-radius:12px 12px 4px 4px;z-index:2;}
+.juicer-cone-large{width:45%;height:75%;border-radius:50% 50% 35% 35%;background:repeating-linear-gradient(90deg,#ffc45c 0 7px,#e99b35 7px 12px);border:3px solid #c9822e;}
+.juicer-cup{position:relative;width:38%;height:24%;border:5px solid #91b9b6;border-top:0;border-radius:5px 5px 18px 18px;background:#ffffff99;overflow:hidden;}
+.juicer-cup i{position:absolute;bottom:0;left:0;right:0;height:0;transition:height 1s;background:#f49a32;}
+.juicer-motor{width:68%;height:25%;display:grid;place-items:center;border:5px solid #8aa8a4;border-radius:12px 12px 18px 18px;background:linear-gradient(90deg,#b8d1ca,#f4fffa 48%,#a7c6bf);box-shadow:0 7px #66877f;color:#66877f;font-size:24px;}
+.juicer-side{display:flex;flex-direction:column;gap:10px;min-width:0;padding:12px;background:#fff9e9;border:2px solid #eac47a;border-radius:14px;}
+.juicer-side p{margin:0;color:#805a3c;font-size:13px;}
+.juicer-serve{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;padding:8px 10px;border:2px solid #e7bd70;border-radius:12px;background:#fff5d9;font-weight:800;color:#81532f;}
+.juicer-serve[hidden]{display:none!important;}
+.juicer-controls{display:flex;justify-content:flex-end;padding-top:9px;}
+.juicer-machine.juicing .juicer-cone-large{animation:juicer-spin .22s linear infinite;}
+.juicer-machine.juicing .juicer-press{animation:juicer-press .55s ease-in-out infinite alternate;}
+@keyframes juicer-spin{to{transform:rotate(360deg)}}
+@keyframes juicer-press{to{transform:translateY(8px)}}
+@media(max-width:650px){.juicer-work-area{grid-template-columns:1fr;gap:10px;padding:10px}.juicer-machine{height:210px}.scene-juicer{height:52%!important;}}
+
+/* Jarra de mistura: novo aparelho entre o espremedor e a batedeira, sem reposicionar os demais. */
+.scene-pitcher{position:absolute!important;left:51%!important;bottom:0!important;width:12%!important;height:55%!important;display:flex!important;align-items:center;justify-content:flex-end;flex-direction:column;gap:0;padding:0!important;z-index:10!important;}
+.scene-pitcher:hover{transform:translateY(-6px) scale(1.04)!important;}
+.pitcher-scene-glass{position:relative;display:block;width:57%;height:72%;border:4px solid #91b9b6;border-top:5px solid #b8d6d2;border-radius:7px 7px 20px 20px;background:linear-gradient(90deg,#ffffffc9,#d9f4ed88 48%,#ffffffb8);box-shadow:inset 0 0 10px #557e7b44;overflow:hidden;}
+.pitcher-scene-glass i{position:absolute;left:0;right:0;bottom:0;height:36%;background:linear-gradient(#ffd36d,#f28b3b);opacity:.8;}
+.pitcher-scene-glass b{position:absolute;z-index:2;left:28%;top:25%;font-size:clamp(20px,2.5vw,32px);font-style:normal;transform:rotate(-25deg);}
+.pitcher-scene-handle{position:absolute;right:12%;top:20%;width:28%;height:48%;border:6px solid #91b9b6;border-left:0;border-radius:0 22px 22px 0;}
+.pitcher-dialog{width:min(850px,calc(100% - 24px));}
+.pitcher-work-area{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;min-height:300px;padding:18px;border:3px dashed #e6b45c;border-radius:18px;background:linear-gradient(#ffedc4,#f5d49d);}
+.pitcher-machine{position:relative;width:min(100%,260px);height:260px;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;}
+.pitcher-lid{width:52%;height:9%;border:4px solid #829e96;border-radius:50%;background:linear-gradient(90deg,#fff,#d8ebe3,#a8c7bb);}
+.pitcher-vessel{position:relative;width:48%;height:65%;border:6px solid #91b9b6;border-top:3px solid #b8d6d2;border-radius:8px 8px 22px 22px;background:linear-gradient(90deg,#ffffffc9,#d9f4ed88 48%,#ffffffb8);overflow:hidden;}
+.pitcher-vessel i{position:absolute;left:0;right:0;bottom:0;height:0;transition:height .6s;background:linear-gradient(#ffd36d,#f28b3b);opacity:.8;}
+.pitcher-vessel b{position:absolute;z-index:2;right:3%;top:10%;font-size:35px;transform:rotate(-25deg);transform-origin:center;}
+.pitcher-base{width:58%;height:12%;border:4px solid #8aa8a4;border-radius:8px 8px 14px 14px;background:linear-gradient(90deg,#b8d1ca,#f4fffa 48%,#a7c6bf);}
+.pitcher-side{display:flex;flex-direction:column;gap:10px;min-width:0;padding:12px;background:#fff9e9;border:2px solid #eac47a;border-radius:14px;}
+.pitcher-side p{margin:0;color:#805a3c;font-size:13px;}
+.pitcher-selected{padding:7px;background:#fff0cc;border-radius:8px;color:#805a3c;font-size:12px;font-weight:700;}
+.pitcher-serve{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;padding:8px 10px;border:2px solid #e7bd70;border-radius:12px;background:#fff5d9;font-weight:800;color:#81532f;}
+.pitcher-serve[hidden]{display:none!important;}
+.pitcher-controls{display:flex;justify-content:flex-end;padding-top:9px;}
+.pitcher-machine.stirring .pitcher-vessel b{animation:spoon-stir .28s ease-in-out infinite alternate;}
+.pitcher-machine.stirring .pitcher-vessel i{height:68%!important;animation:liquid-stir .4s ease-in-out infinite alternate;}
+@keyframes spoon-stir{to{transform:rotate(35deg) translateX(-8px);}}
+@keyframes liquid-stir{to{transform:skewY(4deg) scaleX(.94);}}
+@media(max-width:650px){.pitcher-work-area{grid-template-columns:1fr;gap:10px;padding:10px}.pitcher-machine{height:210px}.scene-pitcher{height:52%!important;}}
+
+/* Ajustes dos novos efeitos e rótulos da bancada: nomes longos em até duas linhas. */
+.pitcher-title-icon{display:inline-flex!important;width:48px;height:48px;align-items:center;justify-content:center;flex:0 0 48px;}
+.pitcher-title-icon svg{display:block;width:100%;height:100%;}
+.workbench-food small{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  line-height:1.08!important;
+  min-height:0!important;
+  max-height:none!important;
+  text-align:center!important;
+  align-self:center!important;
+}
+.workbench-food{
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,1fr) auto!important;
+}
