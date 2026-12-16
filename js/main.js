@@ -809,6 +809,7 @@ document.querySelector("#closeMicrowave").addEventListener("click",closeMicrowav
 microwaveDialog.addEventListener("click",e=>{if(e.target===microwaveDialog)closeMicrowave()});
 
 // DETECÇÃO DE CELULAR E ORIENTAÇÃO
+
 function updateMobileOrientation() {
   const isMobile =
     navigator.userAgentData?.mobile ??
@@ -818,10 +819,20 @@ function updateMobileOrientation() {
     "(orientation: portrait)"
   ).matches;
 
+  const mobilePortrait = isMobile && isPortrait;
+
   document.documentElement.classList.toggle(
     "mobile-portrait",
-    isMobile && isPortrait
+    mobilePortrait
   );
+
+  // Fecha qualquer janela de diálogo aberta
+  // quando o celular estiver na vertical.
+  if (mobilePortrait) {
+    document.querySelectorAll("dialog[open]").forEach(dialog => {
+      dialog.close();
+    });
+  }
 }
 
 updateMobileOrientation();
