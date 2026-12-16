@@ -2659,8 +2659,9 @@ html.mobile-portrait .app {
    A lista pode rolar dentro do diálogo sem ficar comprimida ou encoberta. */
 @media (orientation: landscape) and (pointer: coarse) {
   #sinkDialog[open] {
-    /* Preserva o layout nativo do dialog; não transforma os filhos em itens flex. */
-    display: block !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
     overflow-x: hidden !important;
     overflow-y: auto !important;
     max-height: calc(
@@ -2674,34 +2675,33 @@ html.mobile-portrait .app {
 
   #sinkDialog .sink-food-list {
     display: flex !important;
-    flex: none !important;
-    flex-direction: row !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 100% !important;
-    min-height: 64px !important;
-    max-height: min(28dvh, 132px) !important;
+    flex: 0 1 auto !important;
+    min-height: 48px !important;
+    max-height: min(24dvh, 120px) !important;
     overflow-x: hidden !important;
     overflow-y: auto !important;
     position: relative !important;
-    z-index: 5 !important;
+    z-index: 2 !important;
     touch-action: pan-y !important;
-    padding: 6px !important;
-    box-sizing: border-box !important;
-    visibility: visible !important;
-    opacity: 1 !important;
+    padding: 5px !important;
   }
 
-/* V3: garante que os itens da pia fiquem visíveis no fluxo normal do diálogo. */
-@media (orientation: landscape) and (pointer: coarse) {
-  #sinkDialog[open] .sink-food-list > .prep-food-choice,
-  #sinkDialog[open] .sink-food-list > .prep-empty {
-    display: flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
+  #sinkDialog .prep-food-choice {
+    flex: 0 0 auto !important;
+    min-width: 76px !important;
+    min-height: 48px !important;
+    position: relative !important;
+    z-index: 3 !important;
+    touch-action: manipulation !important;
+    pointer-events: auto !important;
+    cursor: pointer;
   }
-  #sinkDialog[open] .sink-food-list > .prep-empty {
-    display: block !important;
+
+  #sinkDialog .sink-game,
+  #sinkDialog .prep-section-title,
+  #sinkDialog .dialog-head,
+  #sinkDialog .prep-intro,
+  #sinkDialog #closeSinkBottom {
+    flex-shrink: 0 !important;
   }
 }
