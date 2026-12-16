@@ -1,4 +1,4 @@
-# Master Nutri — Etapa 21
+# Master Nutri
 
 ## Como executar
 1. Extraia o arquivo ZIP.
