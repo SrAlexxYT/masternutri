@@ -5,6 +5,7 @@ const infoDialog = document.querySelector("#infoDialog");
 const blenderDialog = document.querySelector("#blenderDialog");
 let score = 0;
 let soundOn = true;
+let recipeConfirmed = false;
 document.addEventListener("pointerdown", () => {
   if (soundOn && audioContext && audioContext.state === "suspended") {
     audioContext.resume();
@@ -221,7 +222,15 @@ function toast(message){
 function addScore(amount=5){
   score+=amount;scoreEl.textContent=score;tone(740,.1);
 }
-document.querySelector("#enterKitchen").addEventListener("click",()=>{showScreen("kitchenScreen");tone(660,.12)});
+document.querySelector("#enterKitchen").addEventListener("click",()=>{
+  if(!recipeConfirmed){
+    showRecipe();
+    return;
+  }
+
+  showScreen("kitchenScreen");
+  tone(660,.12);
+});
 document.querySelector("#backHome").addEventListener("click",()=>showScreen("homeScreen"));
 document.querySelector("#homeButton").addEventListener("click",e=>{e.preventDefault();showScreen("homeScreen")});
 document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>showScreen("homeScreen")));
@@ -747,9 +756,26 @@ function showInfo(emoji,title,text){
   infoDialog.showModal();
   tone(580);
 }
-document.querySelector("#closeInfo").addEventListener("click",()=>infoDialog.close());
-document.querySelector("#infoOk").addEventListener("click",()=>infoDialog.close());
-infoDialog.addEventListener("click",e=>{if(e.target===infoDialog)infoDialog.close()});
+document.querySelector("#closeInfo").addEventListener("click",()=>{
+  infoDialog.close();
+});
+document.querySelector("#infoOk").addEventListener("click",()=>{
+  if(!recipeConfirmed && document.querySelector("#infoTitle").textContent==="Refrigerante saudável de laranja"){
+    recipeConfirmed=true;
+    infoDialog.close();
+    showScreen("kitchenScreen");
+    toast("Receita consultada! Agora você pode começar a cozinhar.");
+    tone(660,.12);
+    return;
+  }
+
+  infoDialog.close();
+});
+infoDialog.addEventListener("click",e=>{
+  if(e.target===infoDialog){
+    infoDialog.close();
+  }
+});
 
 
 // Liquidificador: ingredientes podem ser arrastados da bancada para o copo.
