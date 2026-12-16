@@ -30,6 +30,35 @@ function showScreen(id){
   screens.forEach(s=>s.classList.toggle("active",s.id===id));
   window.scrollTo({top:0,behavior:"smooth"});
 }
+function playNoiseTexture(kind,duration=1.8){
+  if(!soundOn)return;
+  try{
+    audioContext ||= new (window.AudioContext||window.webkitAudioContext)();
+    if(audioContext.state==="suspended")audioContext.resume();
+    const now=audioContext.currentTime;
+    const makeNoise=(start,len,cutoff,volume,shape="lowpass")=>{
+      const count=Math.max(1,Math.floor(audioContext.sampleRate*len));
+      const buffer=audioContext.createBuffer(1,count,audioContext.sampleRate);
+      const data=buffer.getChannelData(0);
+      for(let i=0;i<count;i++)data[i]=(Math.random()*2-1)*(1-i/count);
+      const src=audioContext.createBufferSource(),filter=audioContext.createBiquadFilter(),gain=audioContext.createGain();
+      src.buffer=buffer;filter.type=shape;filter.frequency.value=cutoff;
+      gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(volume,start+.012);gain.gain.exponentialRampToValueAtTime(.0001,start+len);
+      src.connect(filter);filter.connect(gain);gain.connect(audioContext.destination);src.start(start);src.stop(start+len);
+    };
+    if(kind==="cut"){
+      for(let t=0;t<duration;t+=.24){makeNoise(now+t,.055,1800,.16,"highpass");makeNoise(now+t+.025,.035,850,.10);}
+    }else if(kind==="juicer"){
+      const osc=audioContext.createOscillator(),gain=audioContext.createGain(),filter=audioContext.createBiquadFilter();
+      osc.type="sawtooth";osc.frequency.setValueAtTime(105,now);osc.frequency.linearRampToValueAtTime(132,now+.35);osc.frequency.setValueAtTime(125,now+duration-.2);
+      filter.type="lowpass";filter.frequency.value=520;gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(.075,now+.12);gain.gain.setValueAtTime(.075,now+duration-.18);gain.gain.linearRampToValueAtTime(.0001,now+duration);
+      osc.connect(filter);filter.connect(gain);gain.connect(audioContext.destination);osc.start(now);osc.stop(now+duration);
+      makeNoise(now,duration,420,.055);
+    }else if(kind==="stir"){
+      for(let t=0;t<duration;t+=.19){makeNoise(now+t,.13,950,.075);makeNoise(now+t+.07,.07,1500,.035,"highpass");}
+    }
+  }catch(e){console.info("Efeito sonoro indisponível",e)}
+}
 function tone(freq=520,duration=.08){
   if(!soundOn)return;
   try{
@@ -185,6 +214,10 @@ document.querySelectorAll("[data-station]").forEach(button=>button.addEventListe
     tone(620,.1);
   }else if(button.dataset.station==="blender"){
     openBlender();
+  }else if(button.dataset.station==="juicer"){
+    openJuicer();
+  }else if(button.dataset.station==="pitcher"){
+    openPitcher();
   }else if(button.dataset.station==="mixer"){
     openMixer();
   }else if(button.dataset.station==="pantry"){
@@ -205,6 +238,15 @@ const foodOrigins = new Map();
 const washedFoods = new Set();
 const cutFoods = new Set();
 const heatedFoods = new Set();
+
+// Remove as etiquetas quando um ingrediente deixa de ser o item atual
+// e é consumido por uma preparação ou substituído por um novo exemplar.
+function resetFoodPreparationTags(food){
+  washedFoods.delete(food);
+  cutFoods.delete(food);
+  heatedFoods.delete(food);
+}
+
 let heldFood=null, heldFoodGhost=null;
 const foodVisuals = Object.create(null);
 function foodMarkup(food){ return foodVisuals[food] || foodEmoji[food] || "🥣"; }
@@ -223,12 +265,14 @@ function syncStorageButtons(){
     if(action)action.textContent=unavailable?"PEGUEI ✓":"PEGAR";
   });
 }
-const foodEmoji = {"Frango congelado":"🍗","Carne congelada":"🥩","Água":"💧","Manteiga":"🧈","Farinha de trigo":"🌾","Açúcar":"🍚","Óleo":"🫗","Sal":"🧂","Feijão":"🫘","Aveia":"🥣","Leite":"🥛","Ovos":"🥚","Ovo":"🥚","Queijo":"🧀","Maçã":"🍎","Laranja":"🍊","Morango":"🍓","Uvas":"🍇","Cenoura":"🥕","Alface":"🥬","Tomate":"🍅","Banana":"🍌","Farinha":"🌾","Batata":"🥔","Arroz":"🍚","Vitamina no copo":"🥤","Vitamina na vasilha":"🥣","Mistura batida no copo":"🥤","Mistura batida na vasilha":"🥣"};
+const foodEmoji = {"Frango congelado":"🍗","Carne congelada":"🥩","Gelo":"🧊","Água com gás":"💧","Água":"💧","Manteiga":"🧈","Farinha de trigo":"🌾","Açúcar":"🍚","Óleo":"🫗","Sal":"🧂","Feijão":"🫘","Aveia":"🥣","Leite":"🥛","Ovos":"🥚","Ovo":"🥚","Queijo":"🧀","Maçã":"🍎","Laranja":"🍊","Morango":"🍓","Uvas":"🍇","Cenoura":"🥕","Alface":"🥬","Tomate":"🍅","Banana":"🍌","Farinha":"🌾","Batata":"🥔","Arroz":"🍚","Vitamina no copo":"🥤","Vitamina na vasilha":"🥣","Mistura batida no copo":"🥤","Mistura batida na vasilha":"🥣"};
 function updateHeldFoodGhost(x=window.innerWidth/2,y=window.innerHeight/2){
   if(!heldFoodGhost)return;
   heldFoodGhost.style.left=x+"px";heldFoodGhost.style.top=y+"px";
 }
 function pickFood(food,event){
+  // Cada retirada do estoque inicia um novo exemplar sem etiquetas antigas.
+  resetFoodPreparationTags(food);
   heldFood=food;
   if(heldFoodGhost)heldFoodGhost.remove();
   heldFoodGhost=document.createElement("div");
@@ -244,7 +288,7 @@ function pickFood(food,event){
   addScore(3);
 }
 function isPreparedFood(food){
-  return /^(Vitamina no copo|Vitamina na vasilha|Mistura batida no copo|Mistura batida na vasilha)$/.test(food);
+  return /^(Vitamina no copo|Vitamina na vasilha|Mistura batida no copo|Mistura batida na vasilha)$/.test(food) || / espremid[oa]s? no copo$/i.test(food);
 }
 function renderWorkbench(){
   const area=document.querySelector("#workbenchItems");
@@ -376,7 +420,7 @@ document.querySelector("#clearWorkbench").addEventListener("click",()=>{
 const cuttingDialog=document.querySelector("#cuttingDialog");
 const cuttingStage=document.querySelector("#cuttingStage");
 let cuttingTimer=null;
-const nonCuttableFoods=["Água","Leite","Óleo","Sal","Açúcar","Farinha","Farinha de trigo","Arroz","Feijão","Aveia","Manteiga","Ovos","Ovo","Vitamina no copo","Vitamina na vasilha","Mistura batida no copo","Mistura batida na vasilha"];
+const nonCuttableFoods=["Água","Água com gás","Gelo","Leite","Óleo","Sal","Açúcar","Farinha","Farinha de trigo","Arroz","Feijão","Aveia","Manteiga","Ovos","Ovo","Vitamina no copo","Vitamina na vasilha","Mistura batida no copo","Mistura batida na vasilha"];
 function openCutting(){
   renderCuttingFoods();
   document.querySelector("#cuttingFood").textContent="🥕";
@@ -389,7 +433,7 @@ function openCutting(){
 function renderCuttingFoods(){
   const list=document.querySelector("#cuttingFoodList");
   list.innerHTML="";
-  const candidates=workbenchItems.filter(food=>!cutFoods.has(food)&&!nonCuttableFoods.includes(food));
+  const candidates=workbenchItems.filter(food=>!cutFoods.has(food)&&!nonCuttableFoods.includes(food)&&!isPreparedFood(food));
   if(!candidates.length){
     list.innerHTML='<span class="prep-empty">Nenhum alimento disponível para cortar. Coloque frutas, verduras ou carnes na bancada.</span>';
     return;
@@ -413,7 +457,7 @@ function startCutting(food){
   document.querySelector("#cuttingProgress").style.width="0%";
   cuttingStage.classList.remove("is-done");
   cuttingStage.classList.add("is-cutting");
-  tone(430,.1);
+  playNoiseTexture("cut",1.85);
   requestAnimationFrame(()=>{document.querySelector("#cuttingProgress").style.width="100%";});
   cuttingTimer=window.setTimeout(()=>{
     cutFoods.add(food);
@@ -552,6 +596,8 @@ function addToBlender(item){
   if(blenderItems.includes(item))return;
   blenderItems.push(item);
   const benchIndex=workbenchItems.indexOf(item);if(benchIndex>=0)workbenchItems.splice(benchIndex,1);
+  // O ingrediente foi consumido pela preparação: não deve manter tags antigas.
+  resetFoodPreparationTags(item);
   renderWorkbench();
   const contents=document.querySelector("#blenderContents");
   const piece=document.createElement("span");
@@ -593,7 +639,7 @@ const ingredientColors = {
   "Morango":[220,65,78],"Laranja":[245,139,35],"Banana":[245,211,92],"Maçã":[142,184,83],
   "Uvas":[133,92,164],"Cenoura":[239,126,35],"Tomate":[213,65,55],"Alface":[111,164,87],
   "Leite":[245,244,224],"Água":[170,220,235],"Manteiga":[245,215,112],"Iogurte":[244,239,220],
-  "Frango congelado":[222,190,160],"Carne congelada":[160,83,74],"Beterraba":[151,52,86],
+  "Frango congelado":[222,190,160],"Carne congelada":[160,83,74],"Gelo":[205,235,245],"Água com gás":[165,220,238],"Beterraba":[151,52,86],
   "Couve":[74,132,73],"Pepino":[112,170,106],"Abacate":[137,169,83]
 };
 function smoothieColor(items){
@@ -649,6 +695,102 @@ document.querySelectorAll("[data-serve]").forEach(button=>button.addEventListene
 }));
 document.querySelector("#closeBlender").addEventListener("click",()=>blenderDialog.close());
 
+// Espremedor elétrico: aceita somente frutas e produz uma única opção de copo.
+const juicerDialog=document.querySelector("#juicerDialog");
+const juicerFruits=["Maçã","Laranja","Morango","Uvas","Banana"];
+let juicerFruit=null,juicerReady=false,juicerTimer=null;
+function openJuicer(){renderJuicerTray();juicerDialog.showModal();tone(560,.08);}
+function renderJuicerTray(){
+  const tray=document.querySelector("#juicerTray");tray.innerHTML="";
+  const available=workbenchItems.filter(item=>juicerFruits.includes(item));
+  if(!available.length){tray.innerHTML='<span class="empty-tray">Nenhuma fruta disponível. Coloque maçã, laranja, morango ou uvas na bancada.</span>';return;}
+  available.forEach(item=>{
+    const el=document.createElement("button");el.className="blender-food";el.type="button";
+    el.innerHTML=`<span>${foodMarkup(item)}</span><small>${item}</small>`;
+    el.disabled=!!juicerFruit||juicerReady;
+    el.addEventListener("click",()=>selectJuicerFruit(item));tray.append(el);
+  });
+}
+function selectJuicerFruit(item){
+  if(!juicerFruits.includes(item)||juicerFruit||juicerReady)return;
+  juicerFruit=item;
+  const index=workbenchItems.indexOf(item);if(index>=0)workbenchItems.splice(index,1);
+  resetFoodPreparationTags(item);renderWorkbench();
+  document.querySelector("#juicerStatus").textContent=`${item} colocado no espremedor. Pressione para extrair o suco.`;
+  document.querySelector("#juiceButton").disabled=false;
+  document.querySelector("#juicerJuice").style.background=juiceColor(item);
+  renderJuicerTray();tone(680,.08);addScore(2);
+}
+function juiceColor(item){return ({"Laranja":"#f49a32","Maçã":"#b7c96a","Morango":"#dc5266","Uvas":"#9465b5","Banana":"#e8d06c"})[item]||"#e9a64b";}
+document.querySelector("#juiceButton").addEventListener("click",()=>{
+  if(!juicerFruit||juicerReady)return;
+  const machine=document.querySelector("#juicerMachine");machine.classList.add("juicing");
+  document.querySelector("#juiceButton").disabled=true;
+  document.querySelector("#juicerStatus").textContent=`Espremendo ${juicerFruit.toLowerCase()}...`;
+  playNoiseTexture("juicer",2.1);
+  juicerTimer=setTimeout(()=>{
+    machine.classList.remove("juicing");juicerReady=true;
+    const name=juicerFruit==="Uvas"?"Uva":juicerFruit;
+    const suffix=["Maçã","Laranja","Uvas","Banana"].includes(juicerFruit)?"espremida":"espremido";
+    const output=`${name} ${suffix} no copo`;
+    document.querySelector("#juicerJuice").style.height="78%";
+    document.querySelector("#juicerStatus").textContent=`${juicerFruit} espremida com sucesso!`;
+    document.querySelector("#juicerServeLabel").textContent=`${output} pronto!`;
+    document.querySelector("#serveJuice").textContent=`🥤 ${output}`;
+    document.querySelector("#juicerServe").hidden=false;
+    addScore(8);tone(850,.18);
+  },2100);
+});
+document.querySelector("#serveJuice").addEventListener("click",()=>{
+  if(!juicerReady||!juicerFruit)return;
+  const name=juicerFruit==="Uvas"?"Uva":juicerFruit;
+  const suffix=["Maçã","Laranja","Uvas","Banana"].includes(juicerFruit)?"espremida":"espremido";
+  const output=`${name} ${suffix} no copo`;
+  foodVisuals[output]="🥤";workbenchItems.push(output);renderWorkbench();
+  document.querySelector("#juicerStatus").textContent=`${output} foi colocado na bancada.`;
+  resetJuicer();toast(`${output} colocado na bancada!`);juicerDialog.close();
+});
+function resetJuicer(){
+  if(juicerTimer)clearTimeout(juicerTimer);juicerTimer=null;juicerFruit=null;juicerReady=false;
+  document.querySelector("#juicerMachine").classList.remove("juicing");
+  document.querySelector("#juicerJuice").style.height="0";
+  document.querySelector("#juiceButton").disabled=true;
+  document.querySelector("#juicerServe").hidden=true;
+  document.querySelector("#juicerStatus").textContent="Escolha uma fruta para começar.";
+  renderJuicerTray();
+}
+document.querySelector("#clearJuicer").addEventListener("click",resetJuicer);
+document.querySelector("#closeJuicer").addEventListener("click",()=>juicerDialog.close());
+juicerDialog.addEventListener("close",()=>{if(!juicerReady)resetJuicer();});
+
+// Jarra: combina suco de fruta já espremida com água com gás.
+const pitcherDialog=document.querySelector("#pitcherDialog");
+const pitcherJuices=["Maçã espremida no copo","Laranja espremida no copo","Morango espremido no copo","Uva espremida no copo"];
+let pitcherJuice=null,pitcherWater=false,pitcherReady=false;
+function openPitcher(){renderPitcherTray();pitcherDialog.showModal();tone(560,.08);}
+function renderPitcherTray(){
+  const tray=document.querySelector("#pitcherTray");tray.innerHTML="";
+  const available=workbenchItems.filter(x=>pitcherJuices.includes(x)||x==="Água com gás");
+  if(!available.length){tray.innerHTML='<span class="empty-tray">Coloque água com gás e uma fruta espremida na bancada.</span>';return;}
+  available.forEach(item=>{const b=document.createElement("button");b.type="button";b.className="blender-food";b.innerHTML=`<span>${foodMarkup(item)}</span><small>${item}</small>`;b.disabled=pitcherReady||(item==="Água com gás"?pitcherWater:!!pitcherJuice);b.addEventListener("click",()=>addPitcherIngredient(item));tray.append(b);});
+}
+function addPitcherIngredient(item){
+  if(pitcherReady)return;const idx=workbenchItems.indexOf(item);if(idx<0)return;
+  if(item==="Água com gás"){if(pitcherWater)return;pitcherWater=true;}else if(pitcherJuices.includes(item)){if(pitcherJuice)return;pitcherJuice=item;}else return;
+  workbenchItems.splice(idx,1);renderWorkbench();renderPitcherTray();updatePitcherStatus();tone(700,.08);addScore(2);
+}
+function updatePitcherStatus(){
+  const parts=[];if(pitcherJuice)parts.push(pitcherJuice);if(pitcherWater)parts.push("Água com gás");
+  document.querySelector("#pitcherSelected").textContent="Ingredientes: "+(parts.length?parts.join(" + "):"nenhum");
+  const ready=!!pitcherJuice&&pitcherWater;document.querySelector("#stirPitcher").disabled=!ready;
+  document.querySelector("#pitcherStatus").textContent=ready?"Tudo pronto! Mexa para combinar os ingredientes.":"Adicione uma fruta espremida e água com gás.";
+  document.querySelector("#pitcherLiquid").style.background=pitcherJuice?.startsWith("Laranja")?"linear-gradient(#ffd36d,#f28b3b)":pitcherJuice?.startsWith("Morango")?"linear-gradient(#f49aaa,#c83e58)":pitcherJuice?.startsWith("Uva")?"linear-gradient(#b79ae6,#7650a8)":"linear-gradient(#d5df9a,#8da84f)";
+}
+document.querySelector("#stirPitcher").addEventListener("click",()=>{if(!pitcherJuice||!pitcherWater||pitcherReady)return;const machine=document.querySelector("#pitcherMachine");machine.classList.add("stirring");document.querySelector("#stirPitcher").disabled=true;document.querySelector("#pitcherStatus").textContent="Misturando a bebida...";playNoiseTexture("stir",2.2);setTimeout(()=>{machine.classList.remove("stirring");pitcherReady=true;document.querySelector("#pitcherLiquid").style.height="68%";const fruit=pitcherJuice.replace(" espremida no copo","").replace(" espremido no copo","");const output=`Refrigerante saudável de ${fruit.toLowerCase()}`;document.querySelector("#pitcherServeLabel").textContent=`${output.charAt(0).toUpperCase()+output.slice(1)} pronto!`;document.querySelector("#servePitcher").textContent=`🍹 ${output.charAt(0).toUpperCase()+output.slice(1)}`;document.querySelector("#pitcherServe").hidden=false;document.querySelector("#pitcherStatus").textContent="Mistura concluída! Sua bebida saudável está pronta.";addScore(8);tone(850,.18);},2200);});
+document.querySelector("#servePitcher").addEventListener("click",()=>{if(!pitcherReady)return;const fruit=pitcherJuice.replace(" espremida no copo","").replace(" espremido no copo","");const output=`Refrigerante saudável de ${fruit.toLowerCase()}`;foodVisuals[output]="🍹";workbenchItems.push(output);renderWorkbench();toast(`${output} colocado na bancada!`);resetPitcher();pitcherDialog.close();});
+function resetPitcher(){pitcherJuice=null;pitcherWater=false;pitcherReady=false;document.querySelector("#pitcherMachine").classList.remove("stirring");document.querySelector("#pitcherLiquid").style.height="0";document.querySelector("#pitcherServe").hidden=true;renderPitcherTray();updatePitcherStatus();}
+document.querySelector("#clearPitcher").addEventListener("click",resetPitcher);document.querySelector("#closePitcher").addEventListener("click",()=>pitcherDialog.close());pitcherDialog.addEventListener("close",()=>{if(!pitcherReady)resetPitcher();});
+
 // Batedeira manual: progresso é gerado pelo movimento circular do ponteiro na tigela.
 const mixerDialog=document.querySelector("#mixerDialog"),mixerItems=[];
 let mixerProgress=0,mixerPointer=false,lastAngle=null,angleTravel=0,mixerReady=false;
@@ -657,7 +799,7 @@ function renderMixerTray(){
  const tray=document.querySelector("#mixerTray");tray.innerHTML="";
  const available=workbenchItems.filter(x=>!mixerItems.includes(x));
  if(!available.length){tray.innerHTML='<span class="empty-tray">Coloque ingredientes na bancada primeiro.</span>';return;}
- available.forEach(food=>{const b=document.createElement("button");b.className="blender-food";b.type="button";b.innerHTML=`<span>${foodMarkup(food)}</span><small>${food}</small>`;b.addEventListener("click",()=>{if(mixerItems.includes(food))return;mixerItems.push(food);const i=workbenchItems.indexOf(food);if(i>=0)workbenchItems.splice(i,1);renderWorkbench();renderMixerTray();document.querySelector("#mixingMixture").style.height=Math.min(18+mixerItems.length*13,75)+"%";document.querySelector("#mixerStatus").textContent=`${food} adicionado. Agora mexa em círculos para bater.`;tone(660,.07);});tray.append(b);});
+ available.forEach(food=>{const b=document.createElement("button");b.className="blender-food";b.type="button";b.innerHTML=`<span>${foodMarkup(food)}</span><small>${food}</small>`;b.addEventListener("click",()=>{if(mixerItems.includes(food))return;mixerItems.push(food);const i=workbenchItems.indexOf(food);if(i>=0)workbenchItems.splice(i,1);resetFoodPreparationTags(food);renderWorkbench();renderMixerTray();document.querySelector("#mixingMixture").style.height=Math.min(18+mixerItems.length*13,75)+"%";document.querySelector("#mixerStatus").textContent=`${food} adicionado. Agora mexa em círculos para bater.`;tone(660,.07);});tray.append(b);});
 }
 const mixingBowl=document.querySelector("#mixingBowl");
 mixingBowl.addEventListener("pointerdown",e=>{if(!mixerItems.length||mixerReady)return;mixerPointer=true;startMixerSound();mixingBowl.setPointerCapture(e.pointerId);lastAngle=Math.atan2(e.clientY-(mixingBowl.getBoundingClientRect().top+mixingBowl.clientHeight/2),e.clientX-(mixingBowl.getBoundingClientRect().left+mixingBowl.clientWidth/2));});
