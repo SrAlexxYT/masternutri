@@ -2599,9 +2599,7 @@ html.mobile-portrait .app {
 
   /* Modais respeitam a área visível entre as barras do navegador. */
   dialog[open] {
-    /* Mantém o diálogo centralizado pelo comportamento nativo de dialog.
-       Só limita a altura à área visível do navegador. */
-    top: auto !important;
+    top: max(8px, env(safe-area-inset-top)) !important;
     bottom: auto !important;
     max-height: calc(
       var(--mn-visual-height, 100dvh)
@@ -2609,7 +2607,8 @@ html.mobile-portrait .app {
       - env(safe-area-inset-bottom)
       - 16px
     ) !important;
-    margin: auto !important;
+    margin-top: auto !important;
+    margin-bottom: auto !important;
   }
 
   .fridge-dialog[open] {
@@ -2651,57 +2650,5 @@ html.mobile-portrait .app {
 
   .fridge-cabinet {
     height: min(43dvh, calc(var(--mn-visual-height, 100dvh) - 220px), 250px) !important;
-  }
-}
-
-
-/* CORREÇÃO MOBILE V2 — garante acesso aos ingredientes da pia por toque.
-   A lista pode rolar dentro do diálogo sem ficar comprimida ou encoberta. */
-@media (orientation: landscape) and (pointer: coarse) {
-  #sinkDialog[open] {
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: flex-start !important;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    max-height: calc(
-      var(--mn-visual-height, 100dvh)
-      - env(safe-area-inset-top)
-      - env(safe-area-inset-bottom)
-      - 12px
-    ) !important;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  #sinkDialog .sink-food-list {
-    display: flex !important;
-    flex: 0 1 auto !important;
-    min-height: 48px !important;
-    max-height: min(24dvh, 120px) !important;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    position: relative !important;
-    z-index: 2 !important;
-    touch-action: pan-y !important;
-    padding: 5px !important;
-  }
-
-  #sinkDialog .prep-food-choice {
-    flex: 0 0 auto !important;
-    min-width: 76px !important;
-    min-height: 48px !important;
-    position: relative !important;
-    z-index: 3 !important;
-    touch-action: manipulation !important;
-    pointer-events: auto !important;
-    cursor: pointer;
-  }
-
-  #sinkDialog .sink-game,
-  #sinkDialog .prep-section-title,
-  #sinkDialog .dialog-head,
-  #sinkDialog .prep-intro,
-  #sinkDialog #closeSinkBottom {
-    flex-shrink: 0 !important;
   }
 }
