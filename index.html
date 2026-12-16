@@ -209,6 +209,18 @@
     <div class="pitcher-controls"><button class="soft-button" id="clearPitcher">Esvaziar jarra</button></div>
   </dialog>
 
+  <dialog id="completionDialog" class="completion-dialog">
+    <div class="completion-content">
+      <div class="completion-icon" aria-hidden="true">🎉🍊</div>
+      <small>MISSÃO CONCLUÍDA</small>
+      <h2>PARABÉNS!</h2>
+      <p>PARABÉNS VOCÊ CONSEGUIU PREPARAR O SEU REFRIGERANTE SAUDÁVEL DE LARANJA!</p>
+      <p>LEMBRE-SE COZINHAR É CRIAR NOVAS POSSIBILIDADES!</p>
+      <strong>ATÉ MAIS NUTRI!</strong>
+      <button class="primary-button compact" type="button" onclick="document.querySelector('#completionDialog').close()">FINALIZAR</button>
+    </div>
+  </dialog>
+
   <dialog id="mixerDialog" class="blender-dialog mixer-dialog">
     <button class="dialog-close" id="closeMixer" aria-label="Fechar batedeira">✕</button>
     <div class="fridge-title"><span>🥣</span><div><small>ESTAÇÃO DE PREPARO</small><h2>Batedeira manual</h2><p>Adicione ingredientes e faça movimentos circulares com o mouse para bater a mistura.</p></div></div>
