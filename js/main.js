@@ -809,33 +809,24 @@ document.querySelector("#closeMicrowave").addEventListener("click",closeMicrowav
 microwaveDialog.addEventListener("click",e=>{if(e.target===microwaveDialog)closeMicrowave()});
 
 // DETECÇÃO DE CELULAR E ORIENTAÇÃO
-
 function updateMobileOrientation() {
-  const isMobile =
-    navigator.userAgentData?.mobile ??
-    /Android|iPhone|iPod|Mobile|Windows Phone/i.test(navigator.userAgent);
+  const userAgent = navigator.userAgent;
+
+  const isMobile = /Android|iPhone|iPod|Mobile|Windows Phone/i.test(userAgent);
 
   const isPortrait = window.matchMedia(
     "(orientation: portrait)"
   ).matches;
 
-  const mobilePortrait = isMobile && isPortrait;
-
   document.documentElement.classList.toggle(
     "mobile-portrait",
-    mobilePortrait
+    isMobile && isPortrait
   );
-
-  // Fecha qualquer janela de diálogo aberta
-  // quando o celular estiver na vertical.
-  if (mobilePortrait) {
-    document.querySelectorAll("dialog[open]").forEach(dialog => {
-      dialog.close();
-    });
-  }
 }
 
+// Verifica ao abrir o jogo
 updateMobileOrientation();
 
+// Verifica quando a tela muda de orientação ou tamanho
 window.addEventListener("resize", updateMobileOrientation);
 window.addEventListener("orientationchange", updateMobileOrientation);
