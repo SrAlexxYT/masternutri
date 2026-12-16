@@ -2000,21 +2000,32 @@ html, body { overflow:hidden !important; }
     right: calc(21% + 8px) !important;
   }
 }
-/* =========================================
-   ADAPTAÇÃO PARA CELULARES
-   ========================================= */
 
-/* Aviso para girar o celular */
+/* AVISO DE ROTAÇÃO */
 .rotate-warning {
   display: none;
   position: fixed;
   inset: 0;
-  z-index: 9999;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 999999;
   background: linear-gradient(135deg, #ffd05d, #ff9847 58%, #ff7950);
   align-items: center;
   justify-content: center;
   text-align: center;
   padding: 25px;
+  box-sizing: border-box;
+}
+
+/* Só aparece quando o JavaScript identifica
+   um celular na vertical */
+html.mobile-portrait .rotate-warning {
+  display: flex;
+}
+
+html.mobile-portrait .app {
+  display: none !important;
 }
 
 .rotate-content {
@@ -2029,10 +2040,6 @@ html, body { overflow:hidden !important; }
 
 .rotate-content h1 {
   font-size: 38px;
-  color: #fff;
-  -webkit-text-stroke: 1px #a84624;
-  text-shadow: 0 3px #a84624;
-  transform: none;
   margin: 15px 0;
 }
 
@@ -2044,7 +2051,6 @@ html, body { overflow:hidden !important; }
 
 .rotate-animation {
   font-size: 45px;
-  font-weight: 800;
   animation: rotateArrow 2s ease-in-out infinite;
 }
 
@@ -2056,235 +2062,4 @@ html, body { overflow:hidden !important; }
 @keyframes rotateArrow {
   0%, 100% { transform: rotate(0deg); }
   50% { transform: rotate(90deg); }
-}
-
-/* Só exige horizontal em telas pequenas na vertical */
-/* AVISO DE ROTAÇÃO APENAS EM CELULARES */
-.rotate-warning {
-  display: none !important;
-}
-
-@media screen
-  and (max-width: 950px)
-  and (orientation: portrait)
-  and (hover: none)
-  and (pointer: coarse) {
-
-  body {
-    padding: 0;
-    overflow: hidden;
-  }
-
-  .app {
-    display: none !important;
-  }
-
-  .rotate-warning {
-    display: flex !important;
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100dvh;
-    z-index: 99999;
-    align-items: center;
-    justify-content: center;
-  }
-}
-
-/* =========================================
-   CELULAR NA HORIZONTAL
-   ========================================= */
-
-@media screen and (max-width: 900px) and (orientation: landscape) {
-  body {
-    padding: 0;
-    min-height: 100dvh;
-  }
-
-  .app {
-    width: 100%;
-    min-height: 100dvh;
-    border-width: 3px;
-    border-radius: 0;
-  }
-
-  .topbar {
-    height: 48px;
-    padding: 0 14px;
-  }
-
-  .brand {
-    font-size: 15px;
-  }
-
-  .brand span {
-    font-size: 19px;
-  }
-
-  .score-pill {
-    padding: 5px 9px;
-    font-size: 11px;
-  }
-
-  .sound-toggle {
-    width: 32px;
-    height: 32px;
-  }
-
-  .screen {
-    min-height: calc(100dvh - 48px);
-    padding: 12px 16px;
-  }
-
-  .home-content {
-    min-height: calc(100dvh - 80px);
-    display: flex;
-    align-items: center;
-    padding: 10px 20px;
-  }
-
-  .home-copy {
-    width: 55%;
-    padding: 10px;
-  }
-
-  .home-copy h1 {
-    font-size: clamp(42px, 8vh, 65px);
-  }
-
-  .home-copy > p {
-    font-size: 15px;
-    margin: 15px 0;
-  }
-
-  .home-mascot {
-    width: 40%;
-    height: 75vh;
-  }
-
-  .tomato {
-    font-size: clamp(100px, 28vh, 180px);
-  }
-
-  .bubble {
-    font-size: 12px;
-    padding: 8px 12px;
-  }
-
-  .kitchen-heading {
-    margin-bottom: 8px;
-  }
-
-  .kitchen-heading h2 {
-    font-size: 22px;
-  }
-
-  .kitchen-heading p {
-    font-size: 11px;
-  }
-
-  .back-button {
-    padding: 7px 11px;
-    font-size: 10px;
-  }
-
-  .kitchen-scene {
-    height: clamp(230px, 53dvh, 390px);
-    width: 100%;
-  }
-
-  .station-row {
-    left: 2%;
-    right: 2%;
-    top: 31%;
-    height: 53%;
-    gap: 5px;
-  }
-
-  .appliance-art {
-    height: clamp(55px, 16dvh, 90px);
-    max-width: 115px;
-  }
-
-  .appliance-art > i {
-    font-size: clamp(23px, 6vh, 36px);
-  }
-
-  .appliance-art > em {
-    font-size: 16px;
-  }
-
-  .station b {
-    font-size: clamp(6px, 1.5vh, 9px);
-    padding: 3px 5px;
-  }
-
-  .window {
-    width: 105px;
-    height: 75px;
-  }
-
-  .wall-shelf {
-    width: 125px;
-  }
-
-  .wall-clock {
-    transform: scale(.75);
-  }
-
-  .kitchen-mascot {
-    font-size: 25px;
-  }
-
-  .scene-hint {
-    font-size: 7px;
-    padding: 4px 8px;
-  }
-
-  .inventory {
-    margin-top: 10px;
-    padding: 8px 10px;
-  }
-
-  .inventory-title {
-    margin-bottom: 5px;
-  }
-
-  .inventory-title > span {
-    font-size: 21px;
-  }
-
-  .ingredient {
-    flex-basis: 62px;
-    padding: 5px 3px;
-    font-size: 21px;
-  }
-
-  .ingredient span {
-    font-size: 9px;
-  }
-
-  .fridge-dialog,
-  .station-dialog,
-  .info-dialog {
-    max-height: 90dvh;
-    overflow-y: auto;
-  }
-}
-
-/* =========================================
-   MELHORIAS PARA TOQUE
-   ========================================= */
-
-button {
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-
-@media (hover: none) {
-  .station:hover,
-  .ingredient:hover,
-  .primary-button:hover {
-    transform: none;
-  }
 }
