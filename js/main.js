@@ -1231,32 +1231,3 @@ updateMobileOrientation();
 // Verifica quando a tela muda de orientação ou tamanho
 window.addEventListener("resize", updateMobileOrientation);
 window.addEventListener("orientationchange", updateMobileOrientation);
-
-// Viewport móvel real: acompanha a área que sobra quando as barras do
-// Safari/Chrome aparecem ou desaparecem. Mantém fallback para navegadores antigos.
-(function setupMobileVisualViewport() {
-  const root = document.documentElement;
-
-  function updateVisualViewport() {
-    const viewport = window.visualViewport;
-    const height = viewport && viewport.height
-      ? viewport.height
-      : window.innerHeight;
-    const width = viewport && viewport.width
-      ? viewport.width
-      : window.innerWidth;
-
-    root.style.setProperty("--mn-visual-height", `${Math.round(height)}px`);
-    root.style.setProperty("--mn-visual-width", `${Math.round(width)}px`);
-  }
-
-  updateVisualViewport();
-
-  window.addEventListener("resize", updateVisualViewport, { passive: true });
-  window.addEventListener("orientationchange", updateVisualViewport, { passive: true });
-
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener("resize", updateVisualViewport, { passive: true });
-    window.visualViewport.addEventListener("scroll", updateVisualViewport, { passive: true });
-  }
-})();
