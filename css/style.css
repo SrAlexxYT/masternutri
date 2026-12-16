@@ -2515,3 +2515,66 @@ html.mobile-portrait .app {
   background: #aaa;
   border-radius: 10px;
 }
+
+#infoDialog {
+  max-height: 85vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+#infoOk {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+}
+#infoDialog {
+  width: 90%;
+  max-width: 500px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 20px;
+}
+
+#infoDialog form,
+#infoDialog .dialog-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#infoOk {
+  position: static !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 100% !important;
+  min-height: 50px;
+  flex-shrink: 0;
+  margin: 16px 0 0;
+  z-index: 9999;
+}
+#infoDialog.info-dialog {
+  width: min(90%, 500px);
+  max-height: 85vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 25px;
+}
+
+#infoDialog #infoText {
+  max-height: 45vh;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+#infoDialog #infoOk {
+  display: block !important;
+  position: sticky !important;
+  bottom: 0;
+  width: 100%;
+  min-height: 50px;
+  margin-top: 20px;
+  flex-shrink: 0;
+  z-index: 10;
+}
